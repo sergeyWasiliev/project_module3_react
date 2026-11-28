@@ -162,6 +162,18 @@
   line-height: 1.5;
 }
 
+.dates_error {
+  margin: -8px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ff8a8a;
+}
+
+.all_pages .dates_error {
+  color: #c62828;
+}
+
 .dates_row {
   display: flex;
   flex-wrap: wrap;

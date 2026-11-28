@@ -3,37 +3,38 @@ import { isSameDay, startOfToday } from 'date-fns'
 import { DayPicker, type DateRange } from 'react-day-picker'
 import 'react-day-picker/style.css'
 import CalendarIcon from '../TicketsSearchForm/icons/CalendarIcon.tsx'
-import { formatTicketDate } from './dateRangeFormat.ts'
+import { formatTicketDate, parseTicketDate } from './dateRangeFormat.ts'
 import s from './DateRangePicker.module.css'
 
 interface Props {
-  /** Round trip — диапазон в два поля; One Way — только Depart. */
   isRoundTrip: boolean
+  departureDate: string | null
+  returnDate: string | null
   departFieldName?: string
   returnFieldName?: string
+  onDatesApplied?: () => void
+  onCommitDeparture: (value: string) => void
+  onCommitReturn: (value: string | null) => void
 }
 
 export default function DateRangePicker({
   isRoundTrip,
+  departureDate,
+  returnDate,
   departFieldName = 'departure_date',
   returnFieldName = 'return_date',
+  onDatesApplied,
+  onCommitDeparture,
+  onCommitReturn,
 }: Props) {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
 
-  /** Подтверждённые даты в полях формы */
-  const [range, setRange] = useState<DateRange | undefined>()
-  const [singleDate, setSingleDate] = useState<Date | undefined>()
-
-  /** Черновик в открытом календаре — коммит только по Apply */
   const [draftRange, setDraftRange] = useState<DateRange | undefined>()
   const [draftSingle, setDraftSingle] = useState<Date | undefined>()
 
-  const departLabel =
-    (isRoundTrip ? range?.from : singleDate) != null
-      ? formatTicketDate(isRoundTrip ? range!.from! : singleDate!)
-      : ''
-  const returnLabel = range?.to != null ? formatTicketDate(range.to) : ''
+  const departLabel = departureDate ?? ''
+  const returnLabel = returnDate ?? ''
 
   const canApplyRound =
     draftRange?.from != null &&
@@ -42,13 +43,6 @@ export default function DateRangePicker({
 
   const canApplySingle = draftSingle != null
   const canApply = isRoundTrip ? canApplyRound : canApplySingle
-
-  useEffect(() => {
-    if (!isRoundTrip) {
-      setRange(undefined)
-      setDraftRange(undefined)
-    }
-  }, [isRoundTrip])
 
   useEffect(() => {
     if (!open) return
@@ -65,8 +59,13 @@ export default function DateRangePicker({
   }, [open])
 
   const openPicker = () => {
-    setDraftRange(range)
-    setDraftSingle(singleDate)
+    if (isRoundTrip) {
+      const from = departureDate ? parseTicketDate(departureDate) : undefined
+      const to = returnDate ? parseTicketDate(returnDate) : undefined
+      setDraftRange(from || to ? { from, to } : undefined)
+    } else {
+      setDraftSingle(departureDate ? parseTicketDate(departureDate) : undefined)
+    }
     setOpen(true)
   }
 
@@ -78,11 +77,14 @@ export default function DateRangePicker({
   const handleApply = () => {
     if (!canApply) return
     if (isRoundTrip) {
-      setRange(draftRange)
+      onCommitDeparture(formatTicketDate(draftRange!.from!))
+      onCommitReturn(formatTicketDate(draftRange!.to!))
     } else {
-      setSingleDate(draftSingle)
+      onCommitDeparture(formatTicketDate(draftSingle!))
+      onCommitReturn(null)
     }
     setOpen(false)
+    onDatesApplied?.()
   }
 
   return (
@@ -120,8 +122,18 @@ export default function DateRangePicker({
         </button>
       </div>
 
-      <input type="hidden" name={departFieldName} value={departLabel} />
-      <input type="hidden" name={returnFieldName} value={returnLabel} />
+      <input
+        type="hidden"
+        name={departFieldName}
+        value={departLabel}
+        required
+      />
+      <input
+        type="hidden"
+        name={returnFieldName}
+        value={returnLabel}
+        required={isRoundTrip}
+      />
 
       {open && (
         <div className={s.popover} role="dialog" aria-label="Pick travel dates">

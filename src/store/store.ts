@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
 import trainsSearchResultsReducer from './slices/searchResultsSlice'
-import searchCitiesReducer from './slices/searchCitiesSlice'
+import searchFormReducer from './slices/searchFormSlice.ts'
 
 export const store = configureStore({
     reducer: {
         trainsSearchResults: trainsSearchResultsReducer,
-        searchCities: searchCitiesReducer
+        searchForm: searchFormReducer
 
     }
 })
