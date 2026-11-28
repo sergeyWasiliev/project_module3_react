@@ -2,6 +2,7 @@ import BoardingDetailsCard from '../../BoardingDetailsCard/BoardingDetailsCard.t
 import { useParams } from 'react-router-dom'
 import { useAppSelector } from '../../../store/hook.ts'
 import type { Train } from '../../../types/trainsTypes.ts'
+import s from './ReviewBookingPage.module.css'
 
 export default function ReviewBookingPage() {
   const { train_id, class_code } = useParams()
@@ -12,15 +13,18 @@ export default function ReviewBookingPage() {
 
   if (!targetTrain || !travelClass) {
     return (
-      <main>
+      <main className={s.page}>
         <p>Train or class not found</p>
       </main>
     )
   }
 
   return (
-    <main>
-      <BoardingDetailsCard train={targetTrain} travelClass={travelClass} />
+    <main className={s.page}>
+      <div className={s.content}>
+        <h1 className={s.title}>Review your booking</h1>
+        <BoardingDetailsCard train={targetTrain} travelClass={travelClass} />
+      </div>
     </main>
   )
 }

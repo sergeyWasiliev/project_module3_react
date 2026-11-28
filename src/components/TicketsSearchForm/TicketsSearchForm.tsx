@@ -1,9 +1,14 @@
-import {type SubmitEvent, useId, useState} from 'react'
+import { type SubmitEvent, useEffect, useId, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useNavigate } from 'react-router-dom'
 import DateRangePicker from '../DateRangePicker/DateRangePicker.tsx'
+import SelectInput from '../SelectInput/SelectInput.tsx'
 import PersonIcon from './icons/PersonIcon.tsx'
 import s from './TicketsSearchForm.module.css'
-import {useNavigate} from "react-router-dom";
 import type { HeaderPage } from '../Header/Header.tsx'
+import { getStations } from '../../api/stationsAPI.ts'
+import { useAppDispatch, useAppSelector } from '../../store/hook.ts'
+import { setFrom, setTo } from '../../store/slices/searchCitiesSlice.ts'
 
 interface Props {
     page: HeaderPage
@@ -16,6 +21,18 @@ export default function TicketsSearchForm({ page }: Props) {
     const [isRoundTrip, setIsRoundTrip] = useState(true)
 
     const navigate = useNavigate()
+    const dispatch = useAppDispatch()
+    const from = useAppSelector((store) => store.searchCities.from)
+    const to = useAppSelector((store) => store.searchCities.to)
+
+    const { data: stations, isError, isLoading } = useQuery({
+        queryKey: ['stations'],
+        queryFn: getStations,
+    })
+
+    useEffect(() => {
+        console.log('searchCities', { from, to })
+    }, [from, to])
 
     function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
@@ -82,25 +99,26 @@ export default function TicketsSearchForm({ page }: Props) {
             </div>
 
             <div className={s.cities_row}>
-                <label className={s.field_label}>
-                    Departure
-                    <input
-                        className={s.field_input}
-                        type="text"
-                        placeholder="Your City/Station"
-                        name="departure_city"
-                    />
-                </label>
-
-                <label className={s.field_label}>
-                    Arrival
-                    <input
-                        className={s.field_input}
-                        type="text"
-                        placeholder="Where to?"
-                        name="arrival_city"
-                    />
-                </label>
+                <SelectInput
+                    label="Departure"
+                    value={from}
+                    stations={stations}
+                    isLoading={isLoading}
+                    isError={isError}
+                    emptyOptionLabel="Your city/Station"
+                    required
+                    onChange={(value) => dispatch(setFrom(value))}
+                />
+                <SelectInput
+                    label="Arrival"
+                    value={to}
+                    stations={stations}
+                    isLoading={isLoading}
+                    isError={isError}
+                    emptyOptionLabel="Where to?"
+                    required
+                    onChange={(value) => dispatch(setTo(value))}
+                />
             </div>
 
             <div className={s.dates_section}>

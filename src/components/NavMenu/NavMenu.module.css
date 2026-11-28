@@ -1,16 +1,17 @@
 .nav {
     flex-shrink: 0;
+    width: 610px;
+    max-width: 100%;
 }
 
 .list {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 32px;
     width: 100%;
-    max-width: 610px;
+    height: 32px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -38,7 +39,9 @@
     }
 
     .list {
-        max-width: none;
+        flex-wrap: wrap;
+        gap: 16px 32px;
+        height: auto;
         justify-content: flex-start;
     }
 }
