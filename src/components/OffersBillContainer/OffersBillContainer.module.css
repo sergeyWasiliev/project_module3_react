@@ -1,0 +1,266 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 640px;
+}
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px;
+  border: 1px solid var(--color-ink-50);
+  border-radius: 10px;
+  background-color: var(--color-white);
+  color: var(--color-ink-strong);
+}
+
+.offers_heading {
+  margin: 0 0 24px;
+  padding-top: 2px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.offers_list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offer_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.offer_text_wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.offer_icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.offer_text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.offer_action {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.offer_action_remove {
+  color: var(--color-danger);
+}
+
+.extras_row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  width: 100%;
+}
+
+.extra_card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 304px;
+  max-width: 100%;
+  padding: 32px 24px;
+  border: 1px solid var(--color-ink-50);
+  border-radius: 10px;
+  background-color: var(--color-white);
+}
+
+.extra_heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.promo_code_input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 41px;
+  margin: 0;
+  padding: 10px 0 9px;
+  border: none;
+  border-bottom: 1px solid var(--color-ink-50);
+  border-radius: 0;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--color-meal-title);
+}
+
+.promo_code_input::placeholder {
+  color: var(--color-ink-50);
+  font-weight: 500;
+}
+
+.promo_code_input:focus {
+  outline: none;
+  border-bottom-color: var(--color-ink-50);
+}
+
+.outline_action {
+  align-self: flex-start;
+  box-sizing: border-box;
+  min-height: 41px;
+  margin: 0;
+  padding: 10px 25px;
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+  color: var(--color-meal-title);
+  cursor: pointer;
+}
+
+.outline_action_add {
+  border-color: var(--color-primary);
+  color: var(--color-meal-title);
+}
+
+.outline_action_remove {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.bill_heading {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.bill_lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.bill_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bill_label,
+.bill_amount {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.bill_amount {
+  font-weight: 500;
+  text-align: right;
+}
+
+.bill_discount {
+  color: var(--color-danger);
+}
+
+.bill_total_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bill_total_label {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.bill_total_amount {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: normal;
+  text-align: right;
+}
+
+.checkout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.checkout_note {
+  margin: 0;
+  max-width: 461px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-ink-50);
+}
+
+.book_btn,
+.cancel_btn {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  min-height: 56px;
+  margin: 0;
+  padding: 16px 24px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+}
+
+.book_btn {
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.cancel_btn {
+  border: 1px solid var(--color-ink-50);
+  background-color: var(--color-white);
+  color: var(--color-ink-strong);
+}
