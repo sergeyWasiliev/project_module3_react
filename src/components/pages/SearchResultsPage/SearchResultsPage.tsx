@@ -1,6 +1,6 @@
 import TicketsSearchForm from '../../TicketsSearchForm/TicketsSearchForm.tsx'
 import TrainCardsContainer from '../../TrainCardsContainer/TrainCardsContainer.tsx'
-import SearchResultsPromoSection from '../../SearchResultsPromoSection/SearchResultsPromoSection.tsx'
+import SearchResultsPromoContainer from '../../SearchResultsPromoContainer/SearchResultsPromoContainer.tsx'
 import s from './SearchResultsPage.module.css'
 
 export default function SearchResultsPage() {
@@ -11,7 +11,7 @@ export default function SearchResultsPage() {
         <TicketsSearchForm page="all_pages" />
       </section>
 
-      <SearchResultsPromoSection />
+      <SearchResultsPromoContainer />
 
       <section className={s.trains_section} aria-labelledby="available-trains-heading">
         <h2 id="available-trains-heading" className={s.trains_title}>
