@@ -26,10 +26,3 @@
   text-align: left;
   color: var(--color-primary);
 }
-
-.booking_sections {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  width: 100%;
-}

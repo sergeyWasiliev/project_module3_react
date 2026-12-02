@@ -1,8 +1,4 @@
-import BoardingDetailsCard from '../../BoardingDetailsCard/BoardingDetailsCard.tsx'
-import PassengerContactCard from '../../PassengerContactCard/PassengerContactCard.tsx'
-import MealAddOnsContainer from '../../MealAddOnsContainer/MealAddOnsContainer.tsx'
-import OffersBillContainer from '../../OffersBillContainer/OffersBillContainer.tsx'
-import BookingPolicyLinks from '../../BookingPolicyLinks/BookingPolicyLinks.tsx'
+import ReviewBookingForm from '../../ReviewBookingForm/ReviewBookingForm.tsx'
 import { useParams } from 'react-router-dom'
 import { useAppSelector } from '../../../store/hook.ts'
 import type { Train } from '../../../types/trainsTypes.ts'
@@ -27,13 +23,7 @@ export default function ReviewBookingPage() {
     <main className={s.page}>
       <div className={s.content}>
         <h1 className={s.title}>Review your booking</h1>
-        <div className={s.booking_sections}>
-          <BoardingDetailsCard train={targetTrain} travelClass={travelClass} />
-          <PassengerContactCard />
-          <MealAddOnsContainer />
-          <OffersBillContainer />
-          <BookingPolicyLinks />
-        </div>
+        <ReviewBookingForm train={targetTrain} travelClass={travelClass} />
       </div>
     </main>
   )
