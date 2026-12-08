@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import offerTagIcon from '../../media/offer-tag-icon.svg'
-import { BILL_DETAILS_LINES, BILL_TOTAL } from './billDetailsMock.ts'
+import type { BillDetails } from './buildBillDetails.ts'
+import { formatRupee } from '../../utils/formatRupee.ts'
 import s from './OffersBillContainer.module.css'
 
 const OFFERS = [
@@ -8,11 +9,24 @@ const OFFERS = [
   { id: 'firsttime', text: '20% off | Use code FIRSTTIME' },
 ] as const
 
-export default function OffersBillContainer() {
+export interface OffersBillContainerProps {
+  bill: BillDetails
+  extraBaggageAdded: boolean
+  onExtraBaggageToggle: () => void
+  promoCode: string
+  onPromoCodeChange: (value: string) => void
+}
+
+export default function OffersBillContainer({
+  bill,
+  extraBaggageAdded,
+  onExtraBaggageToggle,
+  promoCode,
+  onPromoCodeChange,
+}: OffersBillContainerProps) {
   const [appliedOfferIds, setAppliedOfferIds] = useState<Set<string>>(
     () => new Set(),
   )
-  const [extraBaggageAdded, setExtraBaggageAdded] = useState(false)
 
   const toggleOffer = useCallback((id: string) => {
     setAppliedOfferIds((prev) => {
@@ -61,6 +75,8 @@ export default function OffersBillContainer() {
             name="promoCode"
             placeholder="Enter Code"
             autoComplete="off"
+            value={promoCode}
+            onChange={(e) => onPromoCodeChange(e.target.value)}
           />
         </article>
 
@@ -69,7 +85,7 @@ export default function OffersBillContainer() {
           <button
             type="button"
             className={`${s.outline_action} ${extraBaggageAdded ? s.outline_action_remove : s.outline_action_add}`}
-            onClick={() => setExtraBaggageAdded((value) => !value)}
+            onClick={onExtraBaggageToggle}
           >
             {extraBaggageAdded ? 'Remove' : 'Add to Ticket'}
           </button>
@@ -79,7 +95,7 @@ export default function OffersBillContainer() {
       <article className={s.card}>
         <h2 className={s.bill_heading}>Bill details</h2>
         <dl className={s.bill_lines}>
-          {BILL_DETAILS_LINES.map((line) => (
+          {bill.lines.map((line) => (
             <div key={line.label} className={s.bill_row}>
               <dt className={s.bill_label}>{line.label}</dt>
               <dd
@@ -92,7 +108,7 @@ export default function OffersBillContainer() {
         </dl>
         <div className={s.bill_total_row}>
           <span className={s.bill_total_label}>Total Charge</span>
-          <span className={s.bill_total_amount}>{BILL_TOTAL}</span>
+          <span className={s.bill_total_amount}>{formatRupee(bill.total)}</span>
         </div>
       </article>
 

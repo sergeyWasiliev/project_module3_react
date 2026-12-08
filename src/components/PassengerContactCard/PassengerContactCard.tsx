@@ -1,7 +1,12 @@
+import FormInput from '../FormInput/FormInput.tsx'
 import s from './PassengerContactCard.module.css'
 
 export interface PassengerContactCardProps {
   passengerIndex?: number
+}
+
+function fieldName(passengerIndex: number, base: string) {
+  return passengerIndex > 1 ? `passenger${passengerIndex}-${base}` : base
 }
 
 export default function PassengerContactCard({
@@ -15,49 +20,33 @@ export default function PassengerContactCard({
       </header>
 
       <div className={s.form}>
-        <label className={s.field}>
-          <span className={s.label}>Full Name</span>
-          <input
-            className={s.input}
-            type="text"
-            name="fullName"
-            autoComplete="name"
-            placeholder="Your name"
-          />
-        </label>
-
-        <label className={s.field}>
-          <span className={s.label}>Phone Number</span>
-          <input
-            className={s.input}
-            type="tel"
-            name="phone"
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="+91"
-          />
-        </label>
-
-        <label className={s.field}>
-          <span className={s.label}>Email</span>
-          <input
-            className={s.input}
-            type="email"
-            name="email"
-            autoComplete="email"
-            placeholder="john.doe@company.com"
-          />
-        </label>
-
-        <label className={s.field}>
-          <span className={s.label}>Date of birth</span>
-          <input
-            className={s.input}
-            type="date"
-            name="dateOfBirth"
-            autoComplete="bday"
-          />
-        </label>
+        <FormInput
+          description="Full Name"
+          type="text"
+          name={fieldName(passengerIndex, 'fullName')}
+          placeholder="Your name"
+          autoComplete="name"
+        />
+        <FormInput
+          description="Phone Number"
+          type="tel"
+          name={fieldName(passengerIndex, 'phone')}
+          placeholder="+91"
+          autoComplete="tel"
+        />
+        <FormInput
+          description="Email"
+          type="email"
+          name={fieldName(passengerIndex, 'email')}
+          placeholder="john.doe@company.com"
+          autoComplete="email"
+        />
+        <FormInput
+          description="Date of birth"
+          type="date"
+          name={fieldName(passengerIndex, 'dateOfBirth')}
+          autoComplete="bday"
+        />
       </div>
     </article>
   )

@@ -1,22 +1,23 @@
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import MealAddOnCard from '../MealAddOnCard/MealAddOnCard.tsx'
 import { MEAL_ADD_ON_ITEMS } from './mealAddOnItems.ts'
 import s from './MealAddOnsContainer.module.css'
 
-export default function MealAddOnsContainer() {
-  const [addedIds, setAddedIds] = useState<Set<string>>(() => new Set())
+export interface MealAddOnsContainerProps {
+  addedIds: ReadonlySet<string>
+  onToggleMeal: (id: string) => void
+}
 
-  const toggleMeal = useCallback((id: string) => {
-    setAddedIds((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) {
-        next.delete(id)
-      } else {
-        next.add(id)
-      }
-      return next
-    })
-  }, [])
+export default function MealAddOnsContainer({
+  addedIds,
+  onToggleMeal,
+}: MealAddOnsContainerProps) {
+  const toggleMeal = useCallback(
+    (id: string) => {
+      onToggleMeal(id)
+    },
+    [onToggleMeal],
+  )
 
   return (
     <section className={s.container} aria-label="Meals">

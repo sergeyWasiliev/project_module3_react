@@ -1,10 +1,15 @@
+import type { InputHTMLAttributes } from 'react'
 import s from './FormInput.module.css'
 
-export interface FormInputProps {
+export interface FormInputProps
+  extends Pick<
+    InputHTMLAttributes<HTMLInputElement>,
+    'autoComplete' | 'required' | 'onBlur'
+  > {
   description: string
   type: string
   name: string
-  placeholder: string
+  placeholder?: string
   bgColor?: string
 }
 
@@ -14,6 +19,9 @@ export default function FormInput({
   name,
   placeholder,
   bgColor,
+  autoComplete,
+  required,
+  onBlur,
 }: FormInputProps) {
   return (
     <label className={s.label}>
@@ -23,6 +31,9 @@ export default function FormInput({
         type={type}
         name={name}
         placeholder={placeholder}
+        autoComplete={autoComplete}
+        required={required}
+        onBlur={onBlur}
         style={bgColor ? { backgroundColor: bgColor } : undefined}
       />
     </label>
