@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import HomePage from './components/pages/HomePage/HomePage.tsx'
 import SearchResultsPage from './components/pages/SearchResultsPage/SearchResultsPage.tsx'
 import ReviewBookingPage from './components/pages/ReviewBookingPage/ReviewBookingPage.tsx'
+import PaymentPage from './components/pages/PaymentPage/PaymentPage.tsx'
 import NotFoundPage from './components/pages/NotFoundPage/NotFoundPage.tsx'
 import Header from './components/layout/Header/Header.tsx'
 import type { HeaderPage } from './components/layout/Header/Header.tsx'
@@ -15,7 +16,8 @@ export default function App() {
     const isHome = location.pathname === '/'
     const isFooter =
         location.pathname === '/search-results' ||
-        location.pathname.startsWith('/review-booking')
+        location.pathname.startsWith('/review-booking') ||
+        location.pathname === '/payment'
 
     const headerPage: HeaderPage = isHome ? 'home_page' : 'all_pages'
 
@@ -27,6 +29,7 @@ export default function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/search-results" element={<SearchResultsPage />} />
                     <Route path="/review-booking/:train_id/:class_code" element={<ReviewBookingPage />} />
+                    <Route path="/payment" element={<PaymentPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </div>

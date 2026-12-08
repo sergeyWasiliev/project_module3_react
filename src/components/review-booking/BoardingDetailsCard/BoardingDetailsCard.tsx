@@ -4,16 +4,20 @@ import type { Train, TrainClass } from '../../../types/trainsTypes.ts'
 export interface BoardingDetailsCardProps {
   train: Train
   travelClass: TrainClass
+  embedded?: boolean
 }
 
 export default function BoardingDetailsCard({
   train,
   travelClass,
+  embedded = false,
 }: BoardingDetailsCardProps) {
   const { id, name, departure, duration, arrival } = train
+  const rootClassName = embedded ? s.embedded : s.card
+  const RootTag = embedded ? 'div' : 'article'
 
   return (
-    <article className={s.card}>
+    <RootTag className={rootClassName}>
       <h2 className={s.title}>Boarding Details</h2>
 
       <div className={s.details}>
@@ -48,6 +52,6 @@ export default function BoardingDetailsCard({
           </div>
         </div>
       </div>
-    </article>
+    </RootTag>
   )
 }

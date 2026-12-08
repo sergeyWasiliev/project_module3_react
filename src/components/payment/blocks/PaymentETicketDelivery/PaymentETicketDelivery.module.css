@@ -1,0 +1,20 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.label {
+  flex: 1 1 auto;
+}
+
+.email {
+  flex-shrink: 0;
+  text-align: right;
+}

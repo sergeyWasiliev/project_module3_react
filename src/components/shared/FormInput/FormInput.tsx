@@ -4,7 +4,7 @@ import s from './FormInput.module.css'
 export interface FormInputProps
   extends Pick<
     InputHTMLAttributes<HTMLInputElement>,
-    'autoComplete' | 'required' | 'onBlur'
+    'autoComplete' | 'required' | 'onBlur' | 'value' | 'onChange'
   > {
   description: string
   type: string
@@ -22,6 +22,8 @@ export default function FormInput({
   autoComplete,
   required,
   onBlur,
+  value,
+  onChange,
 }: FormInputProps) {
   return (
     <label className={s.label}>
@@ -34,6 +36,8 @@ export default function FormInput({
         autoComplete={autoComplete}
         required={required}
         onBlur={onBlur}
+        value={value}
+        onChange={onChange}
         style={bgColor ? { backgroundColor: bgColor } : undefined}
       />
     </label>

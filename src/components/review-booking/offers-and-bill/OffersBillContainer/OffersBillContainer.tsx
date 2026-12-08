@@ -11,6 +11,7 @@ export interface OffersBillContainerProps {
   onExtraBaggageToggle: () => void
   promoCode: string
   onPromoCodeChange: (value: string) => void
+  onCancel: () => void
 }
 
 export default function OffersBillContainer({
@@ -19,6 +20,7 @@ export default function OffersBillContainer({
   onExtraBaggageToggle,
   promoCode,
   onPromoCodeChange,
+  onCancel,
 }: OffersBillContainerProps) {
   const activePromo = findPromoByCode(promoCode)
 
@@ -113,10 +115,10 @@ export default function OffersBillContainer({
           Discounts, offers and price concessions will be applied later during
           payment
         </p>
-        <button type="button" className={s.book_btn}>
+        <button type="submit" className={s.book_btn}>
           Book Now
         </button>
-        <button type="button" className={s.cancel_btn}>
+        <button type="button" className={s.cancel_btn} onClick={onCancel}>
           Cancel
         </button>
       </div>
