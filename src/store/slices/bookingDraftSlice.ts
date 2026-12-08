@@ -53,7 +53,9 @@ const bookingDraftSlice = createSlice({
         return
       }
 
-      state.passengers = resizePassengers(state.passengers, passengerCount)
+      if (state.passengers.length !== passengerCount) {
+        state.passengers = resizePassengers(state.passengers, passengerCount)
+      }
     },
     updatePassengerField(
       state,

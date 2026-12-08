@@ -93,6 +93,7 @@ export default function ReviewBookingForm({
           passengers,
           extraBaggageAdded: bookingDraft.extraBaggageAdded,
           addedMealIds: [...bookingDraft.addedMealIds],
+          promoCode: bookingDraft.promoCode,
         },
       })
     },
@@ -104,6 +105,7 @@ export default function ReviewBookingForm({
       bookingDraft.passengers,
       bookingDraft.extraBaggageAdded,
       bookingDraft.addedMealIds,
+      bookingDraft.promoCode,
     ],
   )
 

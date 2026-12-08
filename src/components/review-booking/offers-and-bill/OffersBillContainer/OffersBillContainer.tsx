@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import offerTagIcon from '../../../../media/offer-tag-icon.svg'
 import type { BillDetails } from '../../billing/buildBillDetails.ts'
 import { findPromoByCode, PROMO_OFFERS } from '../../billing/promoCodes.ts'
+import BookingCheckoutActions from '../../../shared/BookingCheckoutActions/BookingCheckoutActions.tsx'
 import { formatRupee } from '../../../../utils/formatRupee.ts'
 import s from './OffersBillContainer.module.css'
 
@@ -12,6 +13,7 @@ export interface OffersBillContainerProps {
   promoCode: string
   onPromoCodeChange: (value: string) => void
   onCancel: () => void
+  showCheckoutActions?: boolean
 }
 
 export default function OffersBillContainer({
@@ -21,6 +23,7 @@ export default function OffersBillContainer({
   promoCode,
   onPromoCodeChange,
   onCancel,
+  showCheckoutActions = true,
 }: OffersBillContainerProps) {
   const activePromo = findPromoByCode(promoCode)
 
@@ -110,18 +113,7 @@ export default function OffersBillContainer({
         </div>
       </article>
 
-      <div className={s.checkout}>
-        <p className={s.checkout_note}>
-          Discounts, offers and price concessions will be applied later during
-          payment
-        </p>
-        <button type="submit" className={s.book_btn}>
-          Book Now
-        </button>
-        <button type="button" className={s.cancel_btn} onClick={onCancel}>
-          Cancel
-        </button>
-      </div>
+      {showCheckoutActions ? <BookingCheckoutActions onCancel={onCancel} /> : null}
     </section>
   )
 }

@@ -11,6 +11,7 @@ export type PaymentRouteState = {
   passengers: PaymentPassengerSnapshot[]
   extraBaggageAdded: boolean
   addedMealIds: string[]
+  promoCode: string
 }
 
 function readPassengerSnapshot(value: unknown): PaymentPassengerSnapshot | undefined {
@@ -57,8 +58,15 @@ export function readPaymentRouteState(
     return undefined
   }
   const raw = state as PaymentRouteState
-  const { totalCharge, trainId, classCode, extraBaggageAdded, passengers, addedMealIds } =
-    raw
+  const {
+    totalCharge,
+    trainId,
+    classCode,
+    extraBaggageAdded,
+    passengers,
+    addedMealIds,
+    promoCode,
+  } = raw
   if (typeof totalCharge !== 'number' || !Number.isFinite(totalCharge)) {
     return undefined
   }
@@ -75,5 +83,6 @@ export function readPaymentRouteState(
     passengers: readPassengers(passengers),
     extraBaggageAdded: extraBaggageAdded === true,
     addedMealIds: readMealIds(addedMealIds),
+    promoCode: typeof promoCode === 'string' ? promoCode : '',
   }
 }

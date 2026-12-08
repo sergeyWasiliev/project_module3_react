@@ -5,10 +5,8 @@ import {
   PAYMENT_DEFAULT_PASSENGER_NAME,
   PAYMENT_DEFAULT_TICKET_EMAIL,
 } from './paymentBookingDefaults.ts'
-import type {
-  PaymentPassengerSnapshot,
-  PaymentRouteState,
-} from './paymentRouteState.ts'
+import type { ResolvedPaymentCheckout } from './resolvePaymentCheckout.ts'
+import type { PaymentPassengerSnapshot } from './paymentRouteState.ts'
 
 export type PaymentTravellerRow = {
   name: string
@@ -47,9 +45,9 @@ function resolveTicketEmail(passengers: PaymentPassengerSnapshot[]): string {
 }
 
 export function buildPaymentTicketSummary(
-  route: PaymentRouteState,
+  checkout: ResolvedPaymentCheckout,
+  passengers: PaymentPassengerSnapshot[],
 ): PaymentTicketSummary {
-  const passengers = route.passengers ?? []
   const travellers =
     passengers.length > 0
       ? passengers.map((passenger) => resolveTravellerRow(passenger))
@@ -57,11 +55,11 @@ export function buildPaymentTicketSummary(
 
   const extraServices: PaymentExtraServiceRow[] = []
 
-  if (route.extraBaggageAdded) {
+  if (checkout.extraBaggageAdded) {
     extraServices.push({ label: 'Extra Baggage', quantity: 1 })
   }
 
-  for (const mealId of route.addedMealIds ?? []) {
+  for (const mealId of checkout.addedMealIds) {
     const meal = MEAL_ADD_ON_ITEMS.find((item) => item.id === mealId)
     if (meal) {
       extraServices.push({ label: meal.name, quantity: 1 })
