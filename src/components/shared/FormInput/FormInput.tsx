@@ -11,6 +11,7 @@ export interface FormInputProps
   name: string
   placeholder?: string
   bgColor?: string
+  compact?: boolean
 }
 
 export default function FormInput({
@@ -19,14 +20,17 @@ export default function FormInput({
   name,
   placeholder,
   bgColor,
+  compact = false,
   autoComplete,
   required,
   onBlur,
   value,
   onChange,
 }: FormInputProps) {
+  const labelClassName = compact ? `${s.label} ${s.label_compact}` : s.label
+
   return (
-    <label className={s.label}>
+    <label className={labelClassName}>
       <span className={s.label_text}>{description}</span>
       <input
         className={s.input}

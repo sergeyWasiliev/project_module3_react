@@ -10,6 +10,12 @@
   color: var(--color-ink-strong);
 }
 
+.label_compact {
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.43;
+}
+
 .label_text {
   font-weight: 400;
 }

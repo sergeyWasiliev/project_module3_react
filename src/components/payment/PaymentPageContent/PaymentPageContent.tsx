@@ -108,7 +108,7 @@ export default function PaymentPageContent() {
   )
 
   if (paymentRoute === undefined || !booking || !checkout || !bill) {
-    return <Navigate to="/search-results" replace />
+    return <Navigate to="/" replace />
   }
 
   const passengers = resolvePaymentPassengers(paymentRoute, bookingDraft)

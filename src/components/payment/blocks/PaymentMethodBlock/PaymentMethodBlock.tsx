@@ -1,4 +1,17 @@
+import { useState } from 'react'
 import BookingCheckoutActions from '../../../shared/BookingCheckoutActions/BookingCheckoutActions.tsx'
+import BitcoinLogo from '../../payment-method/BitcoinLogo/BitcoinLogo.tsx'
+import CardBrandLogos from '../../payment-method/CardBrandLogos/CardBrandLogos.tsx'
+import PayPalLogo from '../../payment-method/PayPalLogo/PayPalLogo.tsx'
+import CreditCardFields from '../../payment-method/CreditCardFields/CreditCardFields.tsx'
+import RadioOption from '../../payment-method/RadioOption/RadioOption.tsx'
+import {
+  PAYMENT_METHOD_BITCOIN,
+  PAYMENT_METHOD_CREDIT_CARD,
+  PAYMENT_METHOD_PAYPAL,
+  PAYMENT_METHOD_RADIO_NAME,
+  type PaymentMethodId,
+} from '../../payment-method/paymentMethodIds.ts'
 import s from './PaymentMethodBlock.module.css'
 
 export interface PaymentMethodBlockProps {
@@ -6,6 +19,14 @@ export interface PaymentMethodBlockProps {
 }
 
 export default function PaymentMethodBlock({ onCancel }: PaymentMethodBlockProps) {
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>(
+    PAYMENT_METHOD_CREDIT_CARD,
+  )
+
+  const isCreditCard = paymentMethod === PAYMENT_METHOD_CREDIT_CARD
+  const isPayPal = paymentMethod === PAYMENT_METHOD_PAYPAL
+  const isBitcoin = paymentMethod === PAYMENT_METHOD_BITCOIN
+
   return (
     <section className={s.block} aria-label="Payment method" data-node-id="271-1639">
       <header className={s.header}>
@@ -13,46 +34,45 @@ export default function PaymentMethodBlock({ onCancel }: PaymentMethodBlockProps
         <p className={s.subtitle}>Please enter your payment method</p>
       </header>
 
-      <div className={s.credit_card}>
-        <div className={s.credit_card_header}>
-          <p className={s.radio_label}>
-            <span className={s.radio_mark} aria-hidden />
-            Credit Card
-          </p>
-          <p className={s.card_brands}>Visa · Mastercard</p>
-        </div>
-
-        <div
-          className={s.form_placeholder}
-          aria-label="Payment card fields placeholder"
+      <div className={s.methods}>
+        <RadioOption
+          name={PAYMENT_METHOD_RADIO_NAME}
+          value={PAYMENT_METHOD_CREDIT_CARD}
+          label="Credit Card"
+          checked={isCreditCard}
+          onChange={(value) => setPaymentMethod(value as PaymentMethodId)}
+          variant="panel"
+          panelNodeId="271-1643"
+          trailing={isCreditCard ? <CardBrandLogos /> : undefined}
         >
-          <fieldset className={s.form_field_stub}>
-            <legend className={s.field_label}>Card Number</legend>
-            <div className={s.field_input_stub}>FormInput — 0000 0000 0000 0000</div>
-          </fieldset>
-          <fieldset className={s.form_field_stub}>
-            <legend className={s.field_label}>Expiration Date</legend>
-            <div className={s.field_input_stub}>FormInput — MM / YY</div>
-          </fieldset>
-          <fieldset className={s.form_field_stub}>
-            <legend className={s.field_label}>Cardholder</legend>
-            <div className={s.field_input_stub}>FormInput — Cardholder name</div>
-          </fieldset>
-          <fieldset className={s.form_field_stub}>
-            <legend className={s.field_label}>CVC</legend>
-            <div className={s.field_input_stub}>FormInput — CVC</div>
-          </fieldset>
-        </div>
-      </div>
+          <CreditCardFields />
+        </RadioOption>
 
-      <div className={s.alt_method}>
-        <span className={s.alt_method_mark} aria-hidden />
-        <p className={s.alt_method_name}>PayPal</p>
-      </div>
+        <RadioOption
+          name={PAYMENT_METHOD_RADIO_NAME}
+          value={PAYMENT_METHOD_PAYPAL}
+          label="PayPal"
+          checked={isPayPal}
+          onChange={(value) => setPaymentMethod(value as PaymentMethodId)}
+          trailing={isPayPal ? <PayPalLogo /> : undefined}
+        >
+          <p className={s.method_followup}>
+            You will be redirected to PayPal to complete your payment securely.
+          </p>
+        </RadioOption>
 
-      <div className={s.alt_method} aria-label="Bitcoin payment placeholder">
-        <span className={s.alt_method_mark} aria-hidden />
-        <p className={s.alt_method_name}>Bitcoin</p>
+        <RadioOption
+          name={PAYMENT_METHOD_RADIO_NAME}
+          value={PAYMENT_METHOD_BITCOIN}
+          label="Bitcoin"
+          checked={isBitcoin}
+          onChange={(value) => setPaymentMethod(value as PaymentMethodId)}
+          trailing={isBitcoin ? <BitcoinLogo /> : undefined}
+        >
+          <p className={s.method_followup}>
+            Pay with Bitcoin at the wallet address shown on the next step.
+          </p>
+        </RadioOption>
       </div>
 
       <BookingCheckoutActions onCancel={onCancel} showSafeDataBadge />

@@ -1,6 +1,7 @@
 import './App.css'
 import s from './App.module.css'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import SearchFlowLayout from './components/routing/SearchFlowLayout.tsx'
 import HomePage from './components/pages/HomePage/HomePage.tsx'
 import SearchResultsPage from './components/pages/SearchResultsPage/SearchResultsPage.tsx'
 import ReviewBookingPage from './components/pages/ReviewBookingPage/ReviewBookingPage.tsx'
@@ -27,9 +28,14 @@ export default function App() {
             <div className={isHome ? undefined : s.content_light}>
                 <Routes>
                     <Route path="/" element={<HomePage />} />
-                    <Route path="/search-results" element={<SearchResultsPage />} />
-                    <Route path="/review-booking/:train_id/:class_code" element={<ReviewBookingPage />} />
-                    <Route path="/payment" element={<PaymentPage />} />
+                    <Route element={<SearchFlowLayout />}>
+                        <Route path="/search-results" element={<SearchResultsPage />} />
+                        <Route
+                            path="/review-booking/:train_id/:class_code"
+                            element={<ReviewBookingPage />}
+                        />
+                        <Route path="/payment" element={<PaymentPage />} />
+                    </Route>
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </div>
