@@ -1,13 +1,9 @@
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import offerTagIcon from '../../../../media/offer-tag-icon.svg'
 import type { BillDetails } from '../../billing/buildBillDetails.ts'
+import { findPromoByCode, PROMO_OFFERS } from '../../billing/promoCodes.ts'
 import { formatRupee } from '../../../../utils/formatRupee.ts'
 import s from './OffersBillContainer.module.css'
-
-const OFFERS = [
-  { id: 'booknow', text: '50% off up to ₹100 | Use code BOOKNOW' },
-  { id: 'firsttime', text: '20% off | Use code FIRSTTIME' },
-] as const
 
 export interface OffersBillContainerProps {
   bill: BillDetails
@@ -24,29 +20,27 @@ export default function OffersBillContainer({
   promoCode,
   onPromoCodeChange,
 }: OffersBillContainerProps) {
-  const [appliedOfferIds, setAppliedOfferIds] = useState<Set<string>>(
-    () => new Set(),
+  const activePromo = findPromoByCode(promoCode)
+
+  const applyOffer = useCallback(
+    (code: string) => {
+      onPromoCodeChange(code)
+    },
+    [onPromoCodeChange],
   )
 
-  const toggleOffer = useCallback((id: string) => {
-    setAppliedOfferIds((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) {
-        next.delete(id)
-      } else {
-        next.add(id)
-      }
-      return next
-    })
-  }, [])
+  const removeOffer = useCallback(() => {
+    onPromoCodeChange('')
+  }, [onPromoCodeChange])
 
   return (
     <section className={s.container} aria-label="Offers and bill">
       <article className={s.card}>
         <h2 className={s.offers_heading}>Offers</h2>
         <ul className={s.offers_list}>
-          {OFFERS.map((offer) => {
-            const isApplied = appliedOfferIds.has(offer.id)
+          {PROMO_OFFERS.map((offer) => {
+            const isApplied =
+              activePromo !== undefined && activePromo.code === offer.code
             return (
               <li key={offer.id} className={s.offer_row}>
                 <div className={s.offer_text_wrap}>
@@ -56,7 +50,9 @@ export default function OffersBillContainer({
                 <button
                   type="button"
                   className={`${s.offer_action} ${isApplied ? s.offer_action_remove : ''}`}
-                  onClick={() => toggleOffer(offer.id)}
+                  onClick={() =>
+                    isApplied ? removeOffer() : applyOffer(offer.code)
+                  }
                 >
                   {isApplied ? 'Remove' : 'Apply'}
                 </button>

@@ -1,8 +1,12 @@
 import { MEAL_ADD_ON_ITEMS } from '../meal-add-ons/MealAddOnsContainer/mealAddOnItems.ts'
 import { formatRupee, formatRupeeDiscount } from '../../../utils/formatRupee.ts'
 
+import {
+  calculatePromoDiscount,
+  findPromoByCode,
+} from './promoCodes.ts'
+
 export const EXTRA_BAGGAGE_PRICE = 500
-export const PROMO_DISCOUNT_RATE = 0.1
 export const CGST_SGST_RATE = 0.05
 
 export interface BillLine {
@@ -51,13 +55,13 @@ export function buildBillDetails({
   const gstAmount = baseFare * CGST_SGST_RATE
   lines.push({ label: 'CGST & SGST', amount: formatRupee(gstAmount) })
 
-  const hasPromo = promoCode.trim().length > 0
+  const promo = findPromoByCode(promoCode)
   let total = subtotal + gstAmount
 
-  if (hasPromo) {
-    const discountAmount = subtotal * PROMO_DISCOUNT_RATE
+  if (promo) {
+    const discountAmount = calculatePromoDiscount(subtotal, promo)
     lines.push({
-      label: 'Discount (10%)',
+      label: promo.discountLabel,
       amount: formatRupeeDiscount(discountAmount),
       isDiscount: true,
     })
