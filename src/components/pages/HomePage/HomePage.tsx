@@ -1,4 +1,4 @@
-import TicketsSearchForm from '../../TicketsSearchForm/TicketsSearchForm.tsx'
+import TicketsSearchForm from '../../search/TicketsSearchForm/TicketsSearchForm.tsx'
 import s from './HomePage.module.css'
 
 export default function HomePage() {

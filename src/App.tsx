@@ -5,9 +5,9 @@ import HomePage from './components/pages/HomePage/HomePage.tsx'
 import SearchResultsPage from './components/pages/SearchResultsPage/SearchResultsPage.tsx'
 import ReviewBookingPage from './components/pages/ReviewBookingPage/ReviewBookingPage.tsx'
 import NotFoundPage from './components/pages/NotFoundPage/NotFoundPage.tsx'
-import Header from './components/Header/Header.tsx'
-import type { HeaderPage } from './components/Header/Header.tsx'
-import Footer from './components/Footer/Footer.tsx'
+import Header from './components/layout/Header/Header.tsx'
+import type { HeaderPage } from './components/layout/Header/Header.tsx'
+import Footer from './components/layout/Footer/Footer.tsx'
 
 
 export default function App() {

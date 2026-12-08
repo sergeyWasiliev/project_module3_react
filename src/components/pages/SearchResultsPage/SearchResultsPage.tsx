@@ -1,6 +1,6 @@
-import TicketsSearchForm from '../../TicketsSearchForm/TicketsSearchForm.tsx'
-import TrainCardsContainer from '../../TrainCardsContainer/TrainCardsContainer.tsx'
-import SearchResultsPromoContainer from '../../SearchResultsPromoContainer/SearchResultsPromoContainer.tsx'
+import TicketsSearchForm from '../../search/TicketsSearchForm/TicketsSearchForm.tsx'
+import TrainCardsContainer from '../../search-results/TrainCardsContainer/TrainCardsContainer.tsx'
+import SearchResultsPromoContainer from '../../search-results/SearchResultsPromoContainer/SearchResultsPromoContainer.tsx'
 import s from './SearchResultsPage.module.css'
 
 export default function SearchResultsPage() {

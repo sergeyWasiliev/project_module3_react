@@ -1,4 +1,4 @@
-import ReviewBookingForm from '../../ReviewBookingForm/ReviewBookingForm.tsx'
+import ReviewBookingForm from '../../review-booking/ReviewBookingForm/ReviewBookingForm.tsx'
 import { useParams } from 'react-router-dom'
 import { useAppSelector } from '../../../store/hook.ts'
 import type { Train } from '../../../types/trainsTypes.ts'
