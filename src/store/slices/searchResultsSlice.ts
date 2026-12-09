@@ -1,3 +1,7 @@
+/**
+ * Список поездов для экрана результатов.
+ * Пока без API: при старте подставляется статический массив из data/trainsSearchResults.
+ */
 import { createSlice } from "@reduxjs/toolkit"
 import {trainsSearchResults} from "../data/trainsSearchResults.ts";
 import type { Train } from "../../types/trainsTypes"
@@ -17,6 +21,7 @@ const initialState: TrainsState = {
 const trainsSearchResultsSlice = createSlice({
     name: "trainsSearchResults",
     initialState,
+  // Заготовка под будущий запрос: пока поезда не обновляем из кода
     reducers: {},
 })
 

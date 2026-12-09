@@ -1,3 +1,6 @@
+/**
+ * Страница «Review your booking»: поезд из URL + store, иначе редирект на Home.
+ */
 import ReviewBookingForm from '../../review-booking/ReviewBookingForm/ReviewBookingForm.tsx'
 import { Navigate, useParams } from 'react-router-dom'
 import { useAppSelector } from '../../../store/hook.ts'
@@ -9,6 +12,7 @@ export default function ReviewBookingPage() {
   const trains = useAppSelector((state) => state.trainsSearchResults.trains)
   const booking = findTrainAndTravelClass(trains, train_id, class_code)
 
+  // Неверный id в URL или нет поезда в списке
   if (!booking) {
     return <Navigate to="/" replace />
   }

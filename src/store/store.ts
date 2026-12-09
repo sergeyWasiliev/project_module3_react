@@ -1,3 +1,6 @@
+/**
+ * Корневой Redux-store: поиск, поезда, черновик бронирования.
+ */
 import { configureStore } from '@reduxjs/toolkit'
 import trainsSearchResultsReducer from './slices/searchResultsSlice'
 import searchFormReducer from './slices/searchFormSlice.ts'

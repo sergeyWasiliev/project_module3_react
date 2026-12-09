@@ -1,3 +1,7 @@
+/**
+ * Одна опция radio для оплаты и похожих списков.
+ * trailing — логотипы справа; children показываются только когда checked (поля карты и т.д.).
+ */
 import { type ReactNode } from 'react'
 import s from './RadioOption.module.css'
 
@@ -31,6 +35,7 @@ export default function RadioOption({
       ? [
           s.radio_btn,
           s.radio_btn_panel,
+          // Свернутая карта выглядит как обычная строка radio
           checked ? '' : s.radio_btn_panel_collapsed,
         ]
           .filter(Boolean)

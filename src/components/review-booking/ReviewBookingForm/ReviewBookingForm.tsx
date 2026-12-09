@@ -1,3 +1,6 @@
+/**
+ * Форма на review: пассажиры, еда, чек в bookingDraft; Continue открывает /payment через paymentAllowed.
+ */
 import { type FormEvent, useCallback, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import BoardingDetailsCard from '../BoardingDetailsCard/BoardingDetailsCard.tsx'
@@ -11,10 +14,12 @@ import { useAppDispatch, useAppSelector } from '../../../store/hook.ts'
 import {
   ensureBookingDraft,
   setExtraBaggageAdded,
+  setPaymentAllowed,
   setPromoCode,
   toggleMealId,
   updatePassengerField,
 } from '../../../store/slices/bookingDraftSlice.ts'
+import { makeBookingKey } from '../../../utils/bookingKey.ts'
 import type { Train, TrainClass } from '../../../types/trainsTypes.ts'
 import s from './ReviewBookingForm.module.css'
 
@@ -32,8 +37,9 @@ export default function ReviewBookingForm({
   const passengerCount = useAppSelector((state) => state.searchForm.passengers)
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
 
-  const bookingKey = `${train.id}-${travelClass.type}`
+  const bookingKey = makeBookingKey(train.id, travelClass.type)
 
+  // Подготовить или сбросить черновик под этот поезд
   useEffect(() => {
     dispatch(ensureBookingDraft({ bookingKey, passengerCount }))
   }, [dispatch, bookingKey, passengerCount])
@@ -77,36 +83,10 @@ export default function ReviewBookingForm({
   const handleSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault()
-      const passengers = bookingDraft.passengers.map(
-        ({ fullName, email, dateOfBirth }) => ({
-          fullName,
-          email,
-          dateOfBirth,
-        }),
-      )
-
-      navigate('/payment', {
-        state: {
-          totalCharge: bill.total,
-          trainId: train.id,
-          classCode: travelClass.type,
-          passengers,
-          extraBaggageAdded: bookingDraft.extraBaggageAdded,
-          addedMealIds: [...bookingDraft.addedMealIds],
-          promoCode: bookingDraft.promoCode,
-        },
-      })
+      dispatch(setPaymentAllowed(true))
+      navigate('/payment')
     },
-    [
-      navigate,
-      bill.total,
-      train.id,
-      travelClass.type,
-      bookingDraft.passengers,
-      bookingDraft.extraBaggageAdded,
-      bookingDraft.addedMealIds,
-      bookingDraft.promoCode,
-    ],
+    [dispatch, navigate],
   )
 
   return (

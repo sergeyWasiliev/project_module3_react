@@ -5,8 +5,10 @@ import {
   PAYMENT_DEFAULT_PASSENGER_NAME,
   PAYMENT_DEFAULT_TICKET_EMAIL,
 } from './paymentBookingDefaults.ts'
-import type { ResolvedPaymentCheckout } from './resolvePaymentCheckout.ts'
-import type { PaymentPassengerSnapshot } from './paymentRouteState.ts'
+import type {
+  PaymentCheckoutSnapshot,
+  PaymentPassengerSnapshot,
+} from './paymentTypes.ts'
 
 export type PaymentTravellerRow = {
   name: string
@@ -45,7 +47,7 @@ function resolveTicketEmail(passengers: PaymentPassengerSnapshot[]): string {
 }
 
 export function buildPaymentTicketSummary(
-  checkout: ResolvedPaymentCheckout,
+  checkout: PaymentCheckoutSnapshot,
   passengers: PaymentPassengerSnapshot[],
 ): PaymentTicketSummary {
   const travellers =

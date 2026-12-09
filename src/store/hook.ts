@@ -1,3 +1,6 @@
+/**
+ * Типизированные хуки Redux (useAppDispatch / useAppSelector).
+ */
 import {
     useDispatch,
     useSelector,

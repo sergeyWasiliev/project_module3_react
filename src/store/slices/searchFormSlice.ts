@@ -1,3 +1,7 @@
+/**
+ * Состояние формы поиска билетов (города, даты, пассажиры).
+ * После F5 обнуляется — по нему проверяем, можно ли открыть результаты и дальше.
+ */
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
@@ -32,6 +36,7 @@ const searchFormSlice = createSlice({
         setPassengers(state, action: PayloadAction<number>) {
             state.passengers = action.payload;
         },
+        // One way — дата обратно не нужна
         setIsRoundTrip(state, action: PayloadAction<boolean>) {
             state.isRoundTrip = action.payload;
             if (!action.payload) {
