@@ -1,4 +1,4 @@
-import { type SubmitEvent, useEffect, useId, useState } from 'react'
+import { type SubmitEvent, useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import DateRangePicker from '../DateRangePicker/DateRangePicker.tsx'
@@ -15,10 +15,6 @@ interface Props {
 }
 
 export default function TicketsSearchForm({ page }: Props) {
-    // У каждого radio свой id; по нему подпись «Round trip» привязана к полю (htmlFor)
-    const tripRoundId = useId()
-    const tripOneWayId = useId()
-
     const navigate = useNavigate()
     const dispatch = useAppDispatch()
 
@@ -73,10 +69,9 @@ export default function TicketsSearchForm({ page }: Props) {
         >
             <div className={s.trip_row}>
                 <div className={s.trip_type}>
-                    {/* Клик по тексту переключает radio: поле внутри label, плюс совпадающие id и htmlFor */}
-                    <label className={s.radio_label} htmlFor={tripRoundId}>
+                    {/* Клик по тексту переключает radio: поле лежит внутри label */}
+                    <label className={s.radio_label}>
                         <input
-                            id={tripRoundId}
                             className={s.radio_input}
                             type="radio"
                             name="trip_type"
@@ -87,9 +82,8 @@ export default function TicketsSearchForm({ page }: Props) {
                         <span className={s.radio_mark}/>
                         Round trip
                     </label>
-                    <label className={s.radio_label} htmlFor={tripOneWayId}>
+                    <label className={s.radio_label}>
                         <input
-                            id={tripOneWayId}
                             className={s.radio_input}
                             type="radio"
                             name="trip_type"
