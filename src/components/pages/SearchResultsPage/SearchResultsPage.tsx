@@ -1,6 +1,7 @@
 import TicketsSearchForm from '../../search/TicketsSearchForm/TicketsSearchForm.tsx'
 import TrainCardsContainer from '../../search-results/TrainCardsContainer/TrainCardsContainer.tsx'
 import SearchResultsPromoContainer from '../../search-results/SearchResultsPromoContainer/SearchResultsPromoContainer.tsx'
+import BookingPolicyLinks from '../../shared/BookingPolicyLinks/BookingPolicyLinks.tsx'
 import s from './SearchResultsPage.module.css'
 
 export default function SearchResultsPage() {
@@ -19,6 +20,10 @@ export default function SearchResultsPage() {
         </h2>
         <TrainCardsContainer />
       </section>
+
+      <div className={s.policies}>
+        <BookingPolicyLinks />
+      </div>
     </main>
   )
 }

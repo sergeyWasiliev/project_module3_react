@@ -1,3 +1,6 @@
+/**
+ * Ссылки на политики бронирования внизу шагов checkout.
+ */
 import s from './BookingPolicyLinks.module.css'
 
 const POLICY_LINKS = [

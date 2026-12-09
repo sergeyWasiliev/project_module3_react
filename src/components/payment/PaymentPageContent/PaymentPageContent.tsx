@@ -8,7 +8,7 @@ import PaymentConfirmHeading from '../PaymentConfirmHeading/PaymentConfirmHeadin
 import PaymentTicketBlock from '../blocks/PaymentTicketBlock/PaymentTicketBlock.tsx'
 import PaymentOffersBillBlock from '../blocks/PaymentOffersBillBlock/PaymentOffersBillBlock.tsx'
 import PaymentMethodBlock from '../blocks/PaymentMethodBlock/PaymentMethodBlock.tsx'
-import BookingPolicyLinks from '../../review-booking/BookingPolicyLinks/BookingPolicyLinks.tsx'
+import BookingPolicyLinks from '../../shared/BookingPolicyLinks/BookingPolicyLinks.tsx'
 import { buildBillDetails } from '../../review-booking/billing/buildBillDetails.ts'
 import { buildPaymentTicketSummary } from '../buildPaymentTicketSummary.ts'
 import type { PaymentPassengerSnapshot } from '../paymentTypes.ts'

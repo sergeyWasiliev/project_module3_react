@@ -9,6 +9,7 @@ import HomePage from './components/pages/HomePage/HomePage.tsx'
 import SearchResultsPage from './components/pages/SearchResultsPage/SearchResultsPage.tsx'
 import ReviewBookingPage from './components/pages/ReviewBookingPage/ReviewBookingPage.tsx'
 import PaymentPage from './components/pages/PaymentPage/PaymentPage.tsx'
+import SuccessPage from './components/pages/SuccessPage/SuccessPage.tsx'
 import NotFoundPage from './components/pages/NotFoundPage/NotFoundPage.tsx'
 import Header from './components/layout/Header/Header.tsx'
 import type { HeaderPage } from './components/layout/Header/Header.tsx'
@@ -22,7 +23,8 @@ export default function App() {
     const isFooter =
         location.pathname === '/search-results' ||
         location.pathname.startsWith('/review-booking') ||
-        location.pathname === '/payment'
+        location.pathname === '/payment' ||
+        location.pathname === '/success'
 
     const headerPage: HeaderPage = isHome ? 'home_page' : 'all_pages'
 
@@ -40,6 +42,7 @@ export default function App() {
                             element={<ReviewBookingPage />}
                         />
                         <Route path="/payment" element={<PaymentPage />} />
+                        <Route path="/success" element={<SuccessPage />} />
                     </Route>
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>

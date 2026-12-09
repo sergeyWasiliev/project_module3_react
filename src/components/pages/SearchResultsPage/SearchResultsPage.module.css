@@ -48,3 +48,10 @@
   text-align: left;
   color: var(--color-ink-strong);
 }
+
+.policies {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 640px;
+}
