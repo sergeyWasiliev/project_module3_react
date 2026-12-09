@@ -23,7 +23,9 @@ export default function PaymentTicketBlock({
         travellers={summary.travellers}
         extraServices={summary.extraServices}
       />
-      <PaymentETicketDelivery email={summary.ticketEmail} />
+      {summary.ticketEmail ? (
+        <PaymentETicketDelivery email={summary.ticketEmail} />
+      ) : null}
     </article>
   )
 }

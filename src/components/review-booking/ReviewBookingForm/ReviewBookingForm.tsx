@@ -19,7 +19,6 @@ import {
   toggleMealId,
   updatePassengerField,
 } from '../../../store/slices/bookingDraftSlice.ts'
-import { makeBookingKey } from '../../../utils/bookingKey.ts'
 import type { Train, TrainClass } from '../../../types/trainsTypes.ts'
 import s from './ReviewBookingForm.module.css'
 
@@ -37,12 +36,15 @@ export default function ReviewBookingForm({
   const passengerCount = useAppSelector((state) => state.searchForm.passengers)
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
 
-  const bookingKey = makeBookingKey(train.id, travelClass.type)
+  const trainId = train.id
+  const classCode = travelClass.type
 
   // Подготовить или сбросить черновик под этот поезд
   useEffect(() => {
-    dispatch(ensureBookingDraft({ bookingKey, passengerCount }))
-  }, [dispatch, bookingKey, passengerCount])
+    dispatch(
+      ensureBookingDraft({ trainId, classCode, passengerCount }),
+    )
+  }, [trainId, classCode, passengerCount])
 
   const addedMealIds = useMemo(
     () => new Set(bookingDraft.addedMealIds),
@@ -53,12 +55,12 @@ export default function ReviewBookingForm({
     (id: string) => {
       dispatch(toggleMealId(id))
     },
-    [dispatch],
+    [],
   )
 
   const toggleExtraBaggage = useCallback(() => {
     dispatch(setExtraBaggageAdded(!bookingDraft.extraBaggageAdded))
-  }, [dispatch, bookingDraft.extraBaggageAdded])
+  }, [bookingDraft.extraBaggageAdded])
 
   const handleCancel = useCallback(() => {
     navigate('/search-results')
@@ -86,11 +88,11 @@ export default function ReviewBookingForm({
       dispatch(setPaymentAllowed(true))
       navigate('/payment')
     },
-    [dispatch, navigate],
+    [navigate],
   )
 
   return (
-    <form className={s.form} onSubmit={handleSubmit} noValidate>
+    <form className={s.form} onSubmit={handleSubmit}>
       <BoardingDetailsCard train={train} travelClass={travelClass} />
       {Array.from({ length: passengerCount }, (_, index) => {
         const passengerIndex = index + 1

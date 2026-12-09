@@ -1,6 +1,6 @@
 /**
  * Список поездов для экрана результатов.
- * Пока без API: при старте подставляется статический массив из data/trainsSearchResults.
+ * Без API: при старте подставляется статический массив из data/trainsSearchResults.
  */
 import { createSlice } from "@reduxjs/toolkit"
 import {trainsSearchResults} from "../data/trainsSearchResults.ts";

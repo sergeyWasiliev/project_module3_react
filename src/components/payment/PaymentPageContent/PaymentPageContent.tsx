@@ -14,7 +14,6 @@ import { buildPaymentTicketSummary } from '../buildPaymentTicketSummary.ts'
 import type { PaymentPassengerSnapshot } from '../paymentTypes.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hook.ts'
 import { findTrainAndTravelClass } from '../../../utils/findTrainAndTravelClass.ts'
-import { parseBookingKey } from '../../../utils/bookingKey.ts'
 import {
   ensureBookingDraft,
   setExtraBaggageAdded,
@@ -29,29 +28,27 @@ export default function PaymentPageContent() {
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
   const passengerCount = useAppSelector((state) => state.searchForm.passengers)
 
-  const parsed = useMemo(
-    () =>
-      bookingDraft.bookingKey
-        ? parseBookingKey(bookingDraft.bookingKey)
-        : undefined,
-    [bookingDraft.bookingKey],
-  )
+  const { trainId, classCode } = bookingDraft
 
-  const booking = parsed
-    ? findTrainAndTravelClass(trains, parsed.trainId, parsed.classCode)
-    : undefined
+  const booking = useMemo(() => {
+    if (trainId === null || classCode === null) {
+      return undefined
+    }
+    return findTrainAndTravelClass(trains, trainId, classCode)
+  }, [trains, trainId, classCode])
 
   useEffect(() => {
-    if (!bookingDraft.bookingKey) {
+    if (trainId === null || classCode === null) {
       return
     }
     dispatch(
       ensureBookingDraft({
-        bookingKey: bookingDraft.bookingKey,
+        trainId,
+        classCode,
         passengerCount: Math.max(passengerCount, 1),
       }),
     )
-  }, [dispatch, bookingDraft.bookingKey, passengerCount])
+  }, [trainId, classCode, passengerCount])
 
   const checkout = useMemo(
     () => ({
@@ -80,21 +77,21 @@ export default function PaymentPageContent() {
 
   const handleExtraBaggageToggle = useCallback(() => {
     dispatch(setExtraBaggageAdded(!bookingDraft.extraBaggageAdded))
-  }, [bookingDraft.extraBaggageAdded, dispatch])
+  }, [bookingDraft.extraBaggageAdded])
 
   const handlePromoCodeChange = useCallback(
     (value: string) => {
       dispatch(setPromoCode(value))
     },
-    [dispatch],
+    [],
   )
 
   const handleCancel = useCallback(() => {
-    if (!parsed) {
+    if (trainId === null || classCode === null) {
       return
     }
-    navigate(`/review-booking/${parsed.trainId}/${parsed.classCode}`)
-  }, [navigate, parsed])
+    navigate(`/review-booking/${trainId}/${classCode}`)
+  }, [navigate, trainId, classCode])
 
   const handleSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
@@ -104,16 +101,13 @@ export default function PaymentPageContent() {
     [navigate],
   )
 
-  if (!parsed || !booking || !bill) {
+  if (trainId === null || classCode === null || !booking || !bill) {
     return <Navigate to="/" replace />
   }
 
   if (!bookingDraft.paymentAllowed) {
     return (
-      <Navigate
-        to={`/review-booking/${parsed.trainId}/${parsed.classCode}`}
-        replace
-      />
+      <Navigate to={`/review-booking/${trainId}/${classCode}`} replace />
     )
   }
 

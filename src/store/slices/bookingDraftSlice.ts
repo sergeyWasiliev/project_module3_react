@@ -11,9 +11,9 @@ import {
 
 export type PassengerContactField = keyof PassengerContactDraft
 
-// bookingKey — поезд + класс (например "22426-3A")
 export interface BookingDraftState {
-  bookingKey: string | null
+  trainId: number | null
+  classCode: string | null
   passengers: PassengerContactDraft[]
   addedMealIds: string[]
   extraBaggageAdded: boolean
@@ -23,7 +23,8 @@ export interface BookingDraftState {
 }
 
 const initialState: BookingDraftState = {
-  bookingKey: null,
+  trainId: null,
+  classCode: null,
   passengers: [],
   addedMealIds: [],
   extraBaggageAdded: false,
@@ -43,6 +44,14 @@ function resizePassengers(
   return next
 }
 
+function isSameBookingSelection(
+  state: BookingDraftState,
+  trainId: number,
+  classCode: string,
+): boolean {
+  return state.trainId === trainId && state.classCode === classCode
+}
+
 const bookingDraftSlice = createSlice({
   name: 'bookingDraft',
   initialState,
@@ -50,13 +59,18 @@ const bookingDraftSlice = createSlice({
     // Вызываем при входе на review/payment: привязать черновик к поезду и числу пассажиров
     ensureBookingDraft(
       state,
-      action: PayloadAction<{ bookingKey: string; passengerCount: number }>,
+      action: PayloadAction<{
+        trainId: number
+        classCode: string
+        passengerCount: number
+      }>,
     ) {
-      const { bookingKey, passengerCount } = action.payload
+      const { trainId, classCode, passengerCount } = action.payload
 
       // Другой поезд или класс — начинаем с чистого листа
-      if (state.bookingKey !== bookingKey) {
-        state.bookingKey = bookingKey
+      if (!isSameBookingSelection(state, trainId, classCode)) {
+        state.trainId = trainId
+        state.classCode = classCode
         state.passengers = Array.from({ length: passengerCount }, createEmptyPassengerContact)
         state.addedMealIds = []
         state.extraBaggageAdded = false

@@ -35,6 +35,7 @@ export default function PassengerContactCard({
           name={passengerFieldName(passengerIndex, 'fullName')}
           placeholder="Your name"
           autoComplete="name"
+          required
           value={values.fullName}
           onChange={handleChange('fullName')}
         />

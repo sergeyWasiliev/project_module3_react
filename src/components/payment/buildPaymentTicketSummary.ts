@@ -1,10 +1,5 @@
 import { MEAL_ADD_ON_ITEMS } from '../review-booking/meal-add-ons/MealAddOnsContainer/mealAddOnItems.ts'
 import { formatPassengerAgeLabel } from '../../utils/formatPassengerAgeLabel.ts'
-import {
-  PAYMENT_DEFAULT_PASSENGER_AGE,
-  PAYMENT_DEFAULT_PASSENGER_NAME,
-  PAYMENT_DEFAULT_TICKET_EMAIL,
-} from './paymentBookingDefaults.ts'
 import type {
   PaymentCheckoutSnapshot,
   PaymentPassengerSnapshot,
@@ -12,7 +7,7 @@ import type {
 
 export type PaymentTravellerRow = {
   name: string
-  ageLabel: string
+  ageLabel?: string
 }
 
 export type PaymentExtraServiceRow = {
@@ -23,37 +18,35 @@ export type PaymentExtraServiceRow = {
 export type PaymentTicketSummary = {
   travellers: PaymentTravellerRow[]
   extraServices: PaymentExtraServiceRow[]
-  ticketEmail: string
+  ticketEmail?: string
 }
 
 function resolveTravellerRow(
-  passenger: PaymentPassengerSnapshot | undefined,
-): PaymentTravellerRow {
-  const name =
-    passenger?.fullName && passenger.fullName.length > 0
-      ? passenger.fullName
-      : PAYMENT_DEFAULT_PASSENGER_NAME
+  passenger: PaymentPassengerSnapshot,
+): PaymentTravellerRow | undefined {
+  const name = passenger.fullName.trim()
+  if (name.length === 0) {
+    return undefined
+  }
 
-  const ageLabel =
-    formatPassengerAgeLabel(passenger?.dateOfBirth ?? '') ??
-    PAYMENT_DEFAULT_PASSENGER_AGE
-
-  return { name, ageLabel }
+  const ageLabel = formatPassengerAgeLabel(passenger.dateOfBirth)
+  return ageLabel ? { name, ageLabel } : { name }
 }
 
-function resolveTicketEmail(passengers: PaymentPassengerSnapshot[]): string {
-  const email = passengers.find((item) => item.email.length > 0)?.email
-  return email && email.length > 0 ? email : PAYMENT_DEFAULT_TICKET_EMAIL
+function resolveTicketEmail(
+  passengers: PaymentPassengerSnapshot[],
+): string | undefined {
+  const email = passengers.find((item) => item.email.trim().length > 0)?.email
+  return email && email.trim().length > 0 ? email.trim() : undefined
 }
 
 export function buildPaymentTicketSummary(
   checkout: PaymentCheckoutSnapshot,
   passengers: PaymentPassengerSnapshot[],
 ): PaymentTicketSummary {
-  const travellers =
-    passengers.length > 0
-      ? passengers.map((passenger) => resolveTravellerRow(passenger))
-      : [resolveTravellerRow(undefined)]
+  const travellers = passengers
+    .map((passenger) => resolveTravellerRow(passenger))
+    .filter((row): row is PaymentTravellerRow => row !== undefined)
 
   const extraServices: PaymentExtraServiceRow[] = []
 

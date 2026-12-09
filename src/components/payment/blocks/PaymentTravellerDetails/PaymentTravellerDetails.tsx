@@ -21,7 +21,9 @@ export default function PaymentTravellerDetails({
         {travellers.map((traveller, index) => (
           <li key={`${traveller.name}-${index}`} className={s.row}>
             <span className={s.label}>{traveller.name}</span>
-            <span className={s.value}>{traveller.ageLabel}</span>
+            {traveller.ageLabel ? (
+              <span className={s.value}>{traveller.ageLabel}</span>
+            ) : null}
           </li>
         ))}
         {extraServices.map((service) => (
