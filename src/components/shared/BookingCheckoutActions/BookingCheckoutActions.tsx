@@ -1,3 +1,6 @@
+/**
+ * Кнопки внизу формы. На review: Continue и Cancel. На оплате: Pay и Cancel.
+ */
 import securitySafetyIcon from '../../../media/ic-security-safety.png'
 import s from './BookingCheckoutActions.module.css'
 
@@ -24,7 +27,6 @@ export default function BookingCheckoutActions({
             alt=""
             width={32}
             height={32}
-            data-node-id="271-1712"
           />
           <span>All your data are safe</span>
         </p>

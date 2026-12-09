@@ -1,3 +1,4 @@
+/** Иконка календаря рядом с полями дат. */
 interface Props {
   className?: string
 }

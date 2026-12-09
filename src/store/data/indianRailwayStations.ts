@@ -1,3 +1,6 @@
+/**
+ * Запасной список станций. Форма поиска берёт станции из API (stationsAPI), не отсюда.
+ */
 export const indianRailwayStations =
     [
         {name: "New Delhi", code: "NDLS"},

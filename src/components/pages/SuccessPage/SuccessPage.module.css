@@ -1,3 +1,4 @@
+/* Обёртка страницы успеха. */
 .page {
   display: flex;
   flex-direction: column;

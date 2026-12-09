@@ -7,11 +7,7 @@ import s from './SuccessBarcodeBlock.module.css'
 
 export default function SuccessBarcodeBlock() {
   return (
-    <section
-      className={s.block}
-      aria-label="Ticket QR code and actions"
-      data-node-id="271-2042"
-    >
+    <section className={s.block} aria-label="Ticket QR code and actions">
       <img
         className={s.image}
         src={barCodeImage}

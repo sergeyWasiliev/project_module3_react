@@ -1,3 +1,8 @@
+/**
+ * Кликабельный класс (цена, Avl или WL).
+ * Ссылка ведёт на /review-booking/номер/класс. В Redux класс ещё не пишется:
+ * его запомнит review через ensureBookingDraft.
+ */
 import type { TrainClass } from '../../../types/trainsTypes'
 import { Link } from 'react-router-dom'
 import s from './ClassCard.module.css'
@@ -14,6 +19,7 @@ export default function ClassCard({
   fareType,
   price,
 }: Props) {
+  // 46 → «046», чтобы подпись выглядела как в макете: Avl - 046 или WL - 036
   const availabilityCode = String(availability).padStart(3, '0')
   const availabilityLabel =
     status === 'available' ? `Avl - ${availabilityCode}` : `WL - ${availabilityCode}`

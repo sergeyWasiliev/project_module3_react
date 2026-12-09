@@ -1,3 +1,7 @@
+/**
+ * Одна карточка поезда: номер, маршрут и слоты классов.
+ * Данные приходят пропсами, в Redux сама не ходит.
+ */
 import s from './TrainCard.module.css'
 import type { Train } from '../../../types/trainsTypes.ts'
 import ClassCardsContainer from '../ClassCardsContainer/ClassCardsContainer.tsx'

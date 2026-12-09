@@ -1,3 +1,4 @@
+/* Обёртка review: ширина колонки и заголовок страницы. */
 .page {
   display: flex;
   flex-direction: column;

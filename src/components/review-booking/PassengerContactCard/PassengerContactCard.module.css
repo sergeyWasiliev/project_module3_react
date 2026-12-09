@@ -1,3 +1,4 @@
+/* Карточка анкеты пассажира. */
 .card {
   display: flex;
   flex-direction: column;

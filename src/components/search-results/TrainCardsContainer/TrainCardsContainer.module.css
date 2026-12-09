@@ -1,4 +1,4 @@
-/* Figma 271:1219 — список карточек, gap 32px между поездами */
+/* Список карточек поездов, промежуток 32px. */
 .container {
   display: flex;
   flex-direction: column;

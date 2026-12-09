@@ -1,3 +1,7 @@
+/**
+ * Загрузка списка станций с GitHub.
+ * В Redux не пишется: результат кэширует React Query в TicketsSearchForm.
+ */
 import type { Station } from "../types/stationsTypes";
 
 export const getStations = async (): Promise<Station[]> => {
@@ -8,5 +12,6 @@ export const getStations = async (): Promise<Station[]> => {
     }
     const data: Station[] = await res.json();
 
+    // В выпадающем списке станции по алфавиту
     return data.sort((a, b) => a.name.localeCompare(b.name));
 }

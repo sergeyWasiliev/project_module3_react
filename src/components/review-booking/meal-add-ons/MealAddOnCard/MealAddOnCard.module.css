@@ -1,3 +1,4 @@
+/* Карточка блюда: фото, цена, кнопка Add/Remove. */
 .card {
   display: flex;
   flex-direction: column;

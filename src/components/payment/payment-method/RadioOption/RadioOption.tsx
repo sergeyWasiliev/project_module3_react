@@ -16,7 +16,6 @@ export interface RadioOptionProps {
   children?: ReactNode
   trailing?: ReactNode
   variant?: RadioOptionVariant
-  panelNodeId?: string
 }
 
 export default function RadioOption({
@@ -28,7 +27,6 @@ export default function RadioOption({
   children,
   trailing,
   variant = 'row',
-  panelNodeId,
 }: RadioOptionProps) {
   const rootClassName =
     variant === 'panel'
@@ -42,13 +40,8 @@ export default function RadioOption({
           .join(' ')
       : `${s.radio_btn} ${s.radio_btn_row}`
 
-  const panelAttributes =
-    variant === 'panel' && panelNodeId
-      ? { 'data-node-id': panelNodeId }
-      : undefined
-
   return (
-    <div className={rootClassName} {...panelAttributes}>
+    <div className={rootClassName}>
       <div className={s.control_row}>
         <label className={s.control_label} htmlFor={`${name}-${value}`}>
           <input

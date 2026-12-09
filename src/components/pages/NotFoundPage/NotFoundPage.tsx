@@ -1,3 +1,6 @@
+/**
+ * Страница 404 для неизвестного адреса. Redux не использует.
+ */
 import { Link } from 'react-router-dom'
 import ghostIllustration from '../../../media/not-found-ghost.svg'
 import s from './NotFoundPage.module.css'

@@ -1,3 +1,4 @@
+/* Карточка купленного билета: поезд, пассажиры, сумма. */
 .card {
   display: flex;
   flex-direction: column;

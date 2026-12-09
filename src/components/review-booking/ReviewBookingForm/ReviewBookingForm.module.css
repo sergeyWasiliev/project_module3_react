@@ -1,3 +1,4 @@
+/* Колонка блоков review: карточки друг под другом с зазором. */
 .form {
   display: flex;
   flex-direction: column;

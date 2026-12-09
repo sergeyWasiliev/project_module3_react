@@ -1,3 +1,7 @@
+/**
+ * Считает строки «Bill details» и итоговую сумму.
+ * Чистая функция: не ходит в Redux. Родитель передаёт цену класса и куски черновика.
+ */
 import { MEAL_ADD_ON_ITEMS } from '../meal-add-ons/MealAddOnsContainer/mealAddOnItems.ts'
 import { formatRupee, formatRupeeDiscount } from '../../../utils/formatRupee.ts'
 
@@ -37,6 +41,7 @@ export function buildBillDetails({
     { label: 'Base Ticket Fare', amount: formatRupee(baseFare) },
   ]
 
+  // subtotal — билет + еда + багаж. Налог считается только от цены билета
   let subtotal = baseFare
 
   for (const item of MEAL_ADD_ON_ITEMS) {

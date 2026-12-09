@@ -1,3 +1,6 @@
+/**
+ * Строка «билет уйдёт на email». Родитель рисует её, только если email заполнен.
+ */
 import s from './PaymentETicketDelivery.module.css'
 
 export interface PaymentETicketDeliveryProps {

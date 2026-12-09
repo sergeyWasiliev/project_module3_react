@@ -1,3 +1,4 @@
+/* Посадка. .card — рамка на review. .embedded — тот же текст без рамки внутри билета. */
 .card,
 .embedded {
   display: flex;

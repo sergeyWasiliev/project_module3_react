@@ -1,3 +1,4 @@
+/* Блок выбора способа оплаты. */
 .block {
   display: flex;
   flex-direction: column;

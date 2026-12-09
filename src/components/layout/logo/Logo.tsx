@@ -1,3 +1,6 @@
+/**
+ * Логотип. Ведёт на главную. Вид зависит от страницы (тёмный или светлый фон).
+ */
 import logoBlack from '../../../media/Logo_black.png'
 import logoWhite from '../../../media/Logo_white.png'
 import s from './Logo.module.css'

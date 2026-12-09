@@ -1,3 +1,6 @@
+/**
+ * Два промокода из макета. Новый код заменяет старый — в store лежит одна строка promoCode.
+ */
 export const PROMO_BOOKNOW_MAX_DISCOUNT = 100
 
 export interface PromoOffer {
@@ -22,6 +25,7 @@ export const PROMO_OFFERS: PromoOffer[] = [
   },
 ]
 
+// « booknow » и «BookNow» считаем одним кодом
 export function normalizePromoCode(input: string): string {
   return input.trim().toUpperCase()
 }

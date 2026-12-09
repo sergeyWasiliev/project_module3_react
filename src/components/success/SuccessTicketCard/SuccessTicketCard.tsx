@@ -23,7 +23,7 @@ export default function SuccessTicketCard({
   const seatCoach = `Class ${travelClass.type} & ${travelClass.fareType} Quota`
 
   return (
-    <article className={s.card} aria-label="Ticket details" data-node-id="271-2028">
+    <article className={s.card} aria-label="Ticket details">
       <div className={s.meta_row}>
         <p className={s.meta_text}>PNR No: 1234567890</p>
         <p className={`${s.meta_text} ${s.meta_text_end}`}>

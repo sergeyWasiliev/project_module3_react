@@ -1,3 +1,6 @@
+/**
+ * Пункты меню в шапке. Сейчас это ссылки макета, без записи в Redux.
+ */
 import s from './NavMenu.module.css'
 
 export default function NavMenu() {

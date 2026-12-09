@@ -1,3 +1,7 @@
+/**
+ * Главная: заголовок и форма поиска.
+ * Сама страница в Redux ничего не пишет — это делает TicketsSearchForm.
+ */
 import TicketsSearchForm from '../../search/TicketsSearchForm/TicketsSearchForm.tsx'
 import s from './HomePage.module.css'
 

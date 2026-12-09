@@ -1,3 +1,4 @@
+/* Страница результатов: отступы секций «поиск», «поезда», ссылки политик. */
 .page {
   display: flex;
   flex-direction: column;
@@ -18,7 +19,7 @@
   max-width: 640px;
 }
 
-/* Figma 271:1204 — Search Results */
+/* Заголовок Search Results. */
 .title {
   margin: 0;
   width: 100%;
@@ -29,7 +30,7 @@
   color: var(--color-primary);
 }
 
-/* Figma 271:1217 — Available Trains */
+/* Секция Available Trains. */
 .trains_section {
   display: flex;
   flex-direction: column;
@@ -38,7 +39,7 @@
   max-width: 640px;
 }
 
-/* Figma 271:1337 — заголовок в блоке Text (76px), отступ сверху 16px */
+/* Заголовок секции: высота строки около 76px, отступ сверху 16px. */
 .trains_title {
   margin: 0;
   padding-top: 16px;

@@ -1,3 +1,7 @@
+/**
+ * Считает возраст по дате рождения и возвращает подпись вида «24 Yrs».
+ * Если даты нет или она неверная — undefined, и возраст на payment не показываем.
+ */
 export function formatPassengerAgeLabel(dateOfBirth: string): string | undefined {
   if (!dateOfBirth) {
     return undefined
@@ -10,6 +14,7 @@ export function formatPassengerAgeLabel(dateOfBirth: string): string | undefined
 
   const today = new Date()
   let age = today.getFullYear() - born.getFullYear()
+  // День рождения в этом году ещё не наступил — полный год не считаем
   const monthDiff = today.getMonth() - born.getMonth()
   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < born.getDate())) {
     age -= 1

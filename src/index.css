@@ -1,5 +1,9 @@
+/*
+ * Общие цвета (CSS-переменные) и шрифт страницы.
+ * Компоненты берут цвета через var(--color-…).
+ */
 :root {
-  /* Figma Homepage + accents из public/icons.svg */
+  /* Цвета главной и акценты из public/icons.svg */
   --color-ink: #08060d;
   --color-ink-strong: #010400;
   --color-ink-70: rgba(1, 4, 0, 0.7);

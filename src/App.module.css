@@ -1,10 +1,11 @@
+/* Колонка на всю высоту окна. .content_light — серый фон внутренних страниц, не главной. */
 .app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Внутренние страницы: фон BG Gray (Figma Trains List / Search Results) */
+/* Внутренние страницы: серый фон списка поездов и результатов. */
 .content_light {
   flex: 1;
   background-color: var(--color-bg-gray);

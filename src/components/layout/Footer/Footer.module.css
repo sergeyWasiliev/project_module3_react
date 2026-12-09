@@ -1,4 +1,4 @@
-/* Figma 2227:1277 — Footer */
+/* Подвал: тёмный фон, колонка по центру. */
 .footer {
   box-sizing: border-box;
   width: 100%;
@@ -18,7 +18,7 @@
   margin: 0 auto;
 }
 
-/* 2182:1651 — Logo 640 + About/Community/Socials по 192, gap 32 */
+/* Логотип 640px и три колонки по 192px, промежуток 32px. */
 .top {
   display: grid;
   grid-template-columns: 640px repeat(3, 192px);
@@ -69,7 +69,7 @@
   cursor: pointer;
 }
 
-/* 2182:1666 — строка под блоками, gap 40 от верхнего ряда */
+/* Строка копирайта под колонками. Отступ сверху задаёт gap у .footer_inner. */
 .copyright {
   margin: 0;
   font-size: 16px;

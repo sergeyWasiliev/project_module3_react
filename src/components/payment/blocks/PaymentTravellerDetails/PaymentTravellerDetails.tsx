@@ -1,3 +1,6 @@
+/**
+ * Список пассажиров и допов на оплате. Только показ, поля не редактируются.
+ */
 import type {
   PaymentExtraServiceRow,
   PaymentTravellerRow,

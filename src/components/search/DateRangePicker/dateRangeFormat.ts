@@ -1,6 +1,10 @@
+/**
+ * Строка даты в полях формы и обратно в объект Date для календаря.
+ * В Redux searchForm дата хранится уже этой строкой, не объектом Date.
+ */
 import { format, parse } from 'date-fns'
 
-/** Поля Depart / Return — Figma 2182:2635 («1 December 2025»). */
+/** Поля Depart / Return: «1 December 2025». */
 export function formatTicketDate(date: Date): string {
   return format(date, 'd MMMM yyyy')
 }

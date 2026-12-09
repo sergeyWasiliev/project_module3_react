@@ -1,3 +1,4 @@
+/** Иконка человека рядом со счётчиком пассажиров. */
 interface Props {
   className?: string
 }

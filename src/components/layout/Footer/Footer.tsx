@@ -1,3 +1,6 @@
+/**
+ * Подвал на шагах после поиска. App решает, показывать его или нет.
+ */
 import Logo from '../logo/Logo.tsx'
 import s from './Footer.module.css'
 

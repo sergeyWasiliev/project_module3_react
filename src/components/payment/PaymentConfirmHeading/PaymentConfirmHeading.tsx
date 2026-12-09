@@ -1,3 +1,6 @@
+/**
+ * Заголовок «Total Charge» на оплате. Сумма уже посчитана в buildBillDetails.
+ */
 import { formatRupee } from '../../../utils/formatRupee.ts'
 import s from './PaymentConfirmHeading.module.css'
 

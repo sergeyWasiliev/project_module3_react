@@ -33,6 +33,7 @@ export default function ReviewBookingForm({
 }: ReviewBookingFormProps) {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
+  // Сколько анкет рисовать — из поиска. Текст анкет, еда и промокод — из черновика
   const passengerCount = useAppSelector((state) => state.searchForm.passengers)
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
 

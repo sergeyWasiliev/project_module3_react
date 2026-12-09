@@ -1,3 +1,7 @@
+/**
+ * Шапка: логотип и меню.
+ * page говорит стилям, главная это страница или внутренняя.
+ */
 import NavMenu from '../NavMenu/NavMenu.tsx'
 import Logo from '../logo/Logo.tsx'
 import s from './Header.module.css'

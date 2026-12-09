@@ -1,3 +1,6 @@
+/**
+ * Результаты поиска: та же форма (данные уже в searchForm), промо и список поездов из Redux.
+ */
 import TicketsSearchForm from '../../search/TicketsSearchForm/TicketsSearchForm.tsx'
 import TrainCardsContainer from '../../search-results/TrainCardsContainer/TrainCardsContainer.tsx'
 import SearchResultsPromoContainer from '../../search-results/SearchResultsPromoContainer/SearchResultsPromoContainer.tsx'

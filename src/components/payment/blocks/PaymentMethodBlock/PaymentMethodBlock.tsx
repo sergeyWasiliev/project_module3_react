@@ -32,7 +32,7 @@ export default function PaymentMethodBlock({ onCancel }: PaymentMethodBlockProps
   const isBitcoin = paymentMethod === PAYMENT_METHOD_BITCOIN
 
   return (
-    <section className={s.block} aria-label="Payment method" data-node-id="271-1639">
+    <section className={s.block} aria-label="Payment method">
       <header className={s.header}>
         <h2 className={s.title}>Payment Method</h2>
         <p className={s.subtitle}>Please enter your payment method</p>
@@ -46,7 +46,6 @@ export default function PaymentMethodBlock({ onCancel }: PaymentMethodBlockProps
           checked={isCreditCard}
           onChange={(value) => setPaymentMethod(value as PaymentMethodId)}
           variant="panel"
-          panelNodeId="271-1643"
           // Логотипы брендов только у выбранного способа
           trailing={isCreditCard ? <CardBrandLogos /> : undefined}
         >

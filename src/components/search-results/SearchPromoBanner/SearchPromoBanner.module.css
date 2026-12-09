@@ -1,4 +1,4 @@
-/* Figma 271:1210 / 271:1213 — promo banners */
+/* Один промо-баннер: картинка и текст. */
 .banner {
   position: relative;
   display: flex;

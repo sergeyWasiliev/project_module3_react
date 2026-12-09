@@ -72,8 +72,8 @@ export default function SuccessPageContent() {
   const ticketSummary = buildPaymentTicketSummary(checkout, passengers)
 
   return (
-    <div className={s.page_frame} data-node-id="271-1906">
-      <section className={s.hero} aria-label="Booking confirmed" data-node-id="271-2004">
+    <div className={s.page_frame}>
+      <section className={s.hero} aria-label="Booking confirmed">
         <img
           className={s.hero_image}
           src={successIllustration}
@@ -89,7 +89,7 @@ export default function SuccessPageContent() {
       </section>
 
       <div className={s.blocks}>
-        <div className={s.ticket_wrap} data-node-id="271-2031">
+        <div className={s.ticket_wrap}>
           <SuccessTicketCard
             train={booking.train}
             travelClass={booking.travelClass}

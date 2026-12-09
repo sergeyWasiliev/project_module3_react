@@ -1,3 +1,7 @@
+/**
+ * Блок «Boarding Details»: поезд, класс, время и станции.
+ * На review это отдельная карточка. На payment и success тот же блок без своей рамки (embedded).
+ */
 import s from './BoardingDetailsCard.module.css'
 import type { Train, TrainClass } from '../../../types/trainsTypes.ts'
 

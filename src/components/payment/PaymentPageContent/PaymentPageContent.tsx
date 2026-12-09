@@ -24,6 +24,7 @@ import s from './PaymentPageContent.module.css'
 export default function PaymentPageContent() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
+  // Поезд — из статического списка. Заказ — из черновика. Число пассажиров — из поиска
   const trains = useAppSelector((state) => state.trainsSearchResults.trains)
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
   const passengerCount = useAppSelector((state) => state.searchForm.passengers)

@@ -1,3 +1,9 @@
+/**
+ * Форма поиска.
+ * Читает и пишет Redux searchForm: города, даты, пассажиры, round trip.
+ * Список станций берёт из React Query, в store его не кладёт.
+ * Submit не бронирует билет — только проверяет поля и открывает /search-results.
+ */
 import { type SubmitEvent, useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
@@ -16,9 +22,10 @@ interface Props {
 
 export default function TicketsSearchForm({ page }: Props) {
     const navigate = useNavigate()
+    // dispatch пишет в Redux. useAppSelector читает уже сохранённые поля поиска
     const dispatch = useAppDispatch()
 
-    // Выбранные города лежат в Redux — на странице результатов селекты покажут то же самое
+    // Города лежат в searchForm — на /search-results селекты покажут то же самое
     const from = useAppSelector((store) => store.searchForm.from)
     const to = useAppSelector((store) => store.searchForm.to)
 

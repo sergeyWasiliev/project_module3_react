@@ -1,3 +1,7 @@
+/**
+ * Три слота классов 3A, 2A, 1A в одном ряду.
+ * Если у поезда класса нет — пустое место, чтобы колонки не съезжали.
+ */
 import type { TrainClass } from '../../../types/trainsTypes'
 import ClassCard from '../ClassCard/ClassCard.tsx'
 import s from './ClassCardsContainer.module.css'
@@ -10,6 +14,7 @@ interface Props {
 }
 
 export default function ClassCardsContainer({ train_id, classes }: Props) {
+  // Словарь «3A → данные», чтобы слоты всегда шли в одном порядке
   const classesByType = new Map(classes.map((item) => [item.type, item]))
 
   return (

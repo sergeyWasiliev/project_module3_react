@@ -1,3 +1,8 @@
+/**
+ * Анкета одного пассажира.
+ * Значения приходят из bookingDraft.passengers, изменения уходят через onFieldChange в Redux.
+ * Обязательно только Full Name — без него браузер не отправит форму review.
+ */
 import { type ChangeEvent } from 'react'
 import FormInput from '../../shared/FormInput/FormInput.tsx'
 import { passengerFieldName } from '../passenger/passengerFieldNames.ts'

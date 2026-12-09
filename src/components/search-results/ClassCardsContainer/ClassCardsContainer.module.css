@@ -1,4 +1,4 @@
-/* Figma 2230:1336 — 3×160 + 2×56 = 592px, фиксированные слоты 3A | 2A | 1A */
+/* Три слота 3A | 2A | 1A: 3×160 + 2×56 = 592px. */
 .container {
   display: grid;
   grid-template-columns: repeat(3, 160px);

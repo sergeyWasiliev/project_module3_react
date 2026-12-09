@@ -1,3 +1,4 @@
+/* Поля номера карты, срока и имени. Значения только в полях, в Redux не уходят. */
 .fields {
   display: flex;
   flex-direction: column;

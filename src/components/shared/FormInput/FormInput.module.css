@@ -1,3 +1,4 @@
+/* Подпись и поле. compact — более плотный вариант в блоке карты. */
 .label {
   display: flex;
   flex-direction: column;

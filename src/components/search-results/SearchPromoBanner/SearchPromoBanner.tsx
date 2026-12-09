@@ -1,3 +1,4 @@
+/** Одна рекламная картинка под формой на результатах поиска. */
 import chevronIcon from '../../../media/promo-chevron.svg'
 import s from './SearchPromoBanner.module.css'
 

@@ -1,3 +1,4 @@
+/* Строки пассажиров и допов внутри билета. */
 .section {
   display: flex;
   flex-direction: column;

@@ -1,3 +1,7 @@
+/**
+ * Готовит текст билета: имя, возраст если есть дата, услуги, email если заполнен.
+ * Пустые поля не подменяются заглушками и на экране не показываются.
+ */
 import { MEAL_ADD_ON_ITEMS } from '../review-booking/meal-add-ons/MealAddOnsContainer/mealAddOnItems.ts'
 import { formatPassengerAgeLabel } from '../../utils/formatPassengerAgeLabel.ts'
 import type {
@@ -21,6 +25,7 @@ export type PaymentTicketSummary = {
   ticketEmail?: string
 }
 
+// Без имени пассажира строку не показываем. Возраст — только если дата валидная
 function resolveTravellerRow(
   passenger: PaymentPassengerSnapshot,
 ): PaymentTravellerRow | undefined {

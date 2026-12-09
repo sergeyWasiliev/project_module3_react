@@ -1,3 +1,7 @@
+/**
+ * Чек на оплате. Тот же OffersBillContainer, но без кнопок перехода.
+ * Багаж и промокод по-прежнему пишутся в bookingDraft через колбэки PaymentPageContent.
+ */
 import OffersBillContainer from '../../../review-booking/offers-and-bill/OffersBillContainer/OffersBillContainer.tsx'
 import type { BillDetails } from '../../../review-booking/billing/buildBillDetails.ts'
 

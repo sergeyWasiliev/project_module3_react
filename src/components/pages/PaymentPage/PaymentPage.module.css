@@ -1,3 +1,4 @@
+/* Обёртка страницы оплаты, контент внутри PaymentPageContent. */
 .page {
   display: flex;
   flex-direction: column;

@@ -1,3 +1,4 @@
+/* Колонка блоков оплаты: билет, чек, способ оплаты. */
 .page_frame {
   display: flex;
   flex-direction: column;

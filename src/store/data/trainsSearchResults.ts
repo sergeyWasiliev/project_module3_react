@@ -1,3 +1,7 @@
+/**
+ * Три демо-поезда из макета.
+ * Попадают в Redux один раз как начальное состояние trainsSearchResults и больше не меняются.
+ */
 import type {Train} from "../../types/trainsTypes.ts";
 
 export const trainsSearchResults: Train[] = [

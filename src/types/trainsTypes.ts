@@ -1,3 +1,7 @@
+/**
+ * Форма данных поезда и класса (3A / 2A / 1A).
+ * Такой объект лежит в Redux trainsSearchResults.trains.
+ */
 export interface TrainClass {
     type: "3A" | "2A" | "1A";
     status: "available" | "waiting";

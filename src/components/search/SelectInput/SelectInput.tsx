@@ -1,3 +1,7 @@
+/**
+ * Выпадающий список станций.
+ * Выбранное значение приходит снаружи (из Redux) и уходит обратно через onChange.
+ */
 import type { Station } from '../../../types/stationsTypes.ts'
 import s from './SelectInput.module.css'
 
@@ -12,6 +16,7 @@ interface SelectInputProps {
   required?: boolean
 }
 
+// Первая строка select: загрузка, ошибка или обычная подсказка «Your city»
 function resolveEmptyLabel(
   isLoading: boolean,
   isError: boolean,

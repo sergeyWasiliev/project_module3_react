@@ -1,3 +1,4 @@
+/* Общая рамка билета, внутри неё посадка без своей рамки. */
 .ticket {
   display: flex;
   flex-direction: column;
