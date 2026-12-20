@@ -51,7 +51,7 @@ export default function SelectInput({
       >
         <option value="">{resolveEmptyLabel(isLoading, isError, emptyOptionLabel)}</option>
         {stations?.map((station) => (
-          <option key={station.code} value={station.name}>
+          <option key={station.code} value={station.code}>
             {station.name}
           </option>
         ))}

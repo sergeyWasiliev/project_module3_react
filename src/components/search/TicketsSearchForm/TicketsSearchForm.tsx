@@ -1,10 +1,11 @@
 /**
  * Форма поиска.
  * Читает и пишет Redux searchForm: города, даты, пассажиры, round trip.
- * Список станций берёт из React Query, в store его не кладёт.
+ * Список станций и расписание поездов берёт из React Query, полные списки в store не кладёт.
+ * Второй селект показывает только станции, до которых с первой ходит минимум три поезда.
  * Submit не бронирует билет — только проверяет поля и открывает /search-results.
  */
-import { type SubmitEvent, useEffect, useState } from 'react'
+import { type SubmitEvent, useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import DateRangePicker from '../DateRangePicker/DateRangePicker.tsx'
@@ -13,6 +14,15 @@ import PersonIcon from '../icons/PersonIcon.tsx'
 import s from './TicketsSearchForm.module.css'
 import type { HeaderPage } from '../../layout/Header/Header.tsx'
 import { getStations } from '../../../api/stationsAPI.ts'
+import { getTrains } from '../../../api/trainsAPI.ts'
+import { parseTicketDate } from '../DateRangePicker/dateRangeFormat.ts'
+import {
+    collectOriginCodes,
+    collectReachableCodes,
+    collectRouteStationCodes,
+    filterStationsByCodes,
+} from '../../../utils/stationRoutes.ts'
+import type { TrainApiRunningDays } from '../../../types/trainsApiTypes.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hook.ts'
 import {setFrom, setTo, setPassengers, setIsRoundTrip, setDepartureDate, setReturnDate} from '../../../store/slices/searchFormSlice.ts'
 
@@ -20,12 +30,22 @@ interface Props {
     page: HeaderPage
 }
 
+const DAY_KEYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'] as const
+
+function weekdayFromDate(departureDate: string | null): keyof TrainApiRunningDays | undefined {
+    if (!departureDate) {
+        return undefined
+    }
+    const parsedDate = parseTicketDate(departureDate)
+    return parsedDate ? DAY_KEYS[parsedDate.getDay()] : undefined
+}
+
 export default function TicketsSearchForm({ page }: Props) {
     const navigate = useNavigate()
     // dispatch пишет в Redux. useAppSelector читает уже сохранённые поля поиска
     const dispatch = useAppDispatch()
 
-    // Города лежат в searchForm — на /search-results селекты покажут то же самое
+    // В store коды станций — на /search-results селекты покажут те же пункты
     const from = useAppSelector((store) => store.searchForm.from)
     const to = useAppSelector((store) => store.searchForm.to)
 
@@ -36,12 +56,60 @@ export default function TicketsSearchForm({ page }: Props) {
     const returnDate = useAppSelector((s) => s.searchForm.returnDate)
 
     const [dateError, setDateError] = useState('')
+    const weekday = weekdayFromDate(departureDate)
 
     // Станции с сервера, кэш React Query (ключ 'stations'), в Redux список не кладём
     const { data: stations, isError, isLoading } = useQuery({
         queryKey: ['stations'],
         queryFn: getStations,
     })
+
+    // Расписание тяжёлое: качаем один раз и держим в кэше React Query
+    const {
+        data: trains,
+        isLoading: isTrainsLoading,
+        isError: isTrainsError,
+    } = useQuery({
+        queryKey: ['trains'],
+        queryFn: getTrains,
+        staleTime: Infinity,
+    })
+
+    // В списках станции, до которых ходит минимум три поезда
+    const routeStations = useMemo(() => {
+        if (!stations || !trains) {
+            return undefined
+        }
+        return filterStationsByCodes(stations, collectRouteStationCodes(trains))
+    }, [stations, trains])
+
+    const fromStations = useMemo(() => {
+        if (!routeStations || !trains) {
+            return undefined
+        }
+        if (!to) {
+            return routeStations
+        }
+        const originCodes = collectOriginCodes(trains, to, weekday)
+        if (from) {
+            originCodes.add(from)
+        }
+        return filterStationsByCodes(routeStations, originCodes)
+    }, [from, routeStations, to, trains, weekday])
+
+    const toStations = useMemo(() => {
+        if (!routeStations || !trains) {
+            return undefined
+        }
+        if (!from) {
+            return routeStations
+        }
+        const reachableCodes = collectReachableCodes(trains, from, weekday)
+        if (to) {
+            reachableCodes.add(to)
+        }
+        return filterStationsByCodes(routeStations, reachableCodes)
+    }, [from, routeStations, to, trains, weekday])
 
     useEffect(() => {
         console.log('searchFrom', { isRoundTrip, passengers, from, to })
@@ -62,6 +130,10 @@ export default function TicketsSearchForm({ page }: Props) {
         }
         if (isRoundTrip && !returnDate) {
             setDateError('Choose a return date and press Apply.')
+            return
+        }
+        if (from === to) {
+            setDateError('Choose different departure and arrival stations.')
             return
         }
 
@@ -128,26 +200,37 @@ export default function TicketsSearchForm({ page }: Props) {
             </div>
 
             <div className={s.cities_row}>
-                {/* from/to из Redux; список станций из useQuery; при смене пункта сразу dispatch */}
+                {/* from/to — коды из Redux; в списке видны имена станций */}
                 <SelectInput
                     label="Departure"
                     value={from}
-                    stations={stations}
-                    isLoading={isLoading}
-                    isError={isError}
+                    stations={fromStations}
+                    isLoading={isLoading || isTrainsLoading}
+                    isError={isError || isTrainsError}
                     emptyOptionLabel="Your city/Station"
                     required
-                    onChange={(value) => dispatch(setFrom(value))}
+                    onChange={(value) => {
+                        dispatch(setFrom(value))
+                        // Старая станция прибытия может иметь меньше трёх поездов с нового пункта
+                        if (value && to && trains && !collectReachableCodes(trains, value, weekday).has(to)) {
+                            dispatch(setTo(''))
+                        }
+                    }}
                 />
                 <SelectInput
                     label="Arrival"
                     value={to}
-                    stations={stations}
-                    isLoading={isLoading}
-                    isError={isError}
+                    stations={toStations}
+                    isLoading={isLoading || isTrainsLoading}
+                    isError={isError || isTrainsError}
                     emptyOptionLabel="Where to?"
                     required
-                    onChange={(value) => dispatch(setTo(value))}
+                    onChange={(value) => {
+                        dispatch(setTo(value))
+                        if (value && from && trains && !collectOriginCodes(trains, value, weekday).has(from)) {
+                            dispatch(setFrom(''))
+                        }
+                    }}
                 />
             </div>
 
@@ -168,8 +251,12 @@ export default function TicketsSearchForm({ page }: Props) {
                 />
             </div>
 
-            <button type="submit" className={s.submit_btn}>
-                Ticket, Please!
+            <button
+                type="submit"
+                className={s.submit_btn}
+                disabled={isTrainsLoading || isTrainsError}
+            >
+                {isTrainsLoading ? 'Loading trains…' : 'Ticket, Please!'}
             </button>
         </form>
     )

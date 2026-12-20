@@ -6,7 +6,7 @@ export interface TrainClass {
     type: "3A" | "2A" | "1A";
     status: "available" | "waiting";
     availability: number;
-    fareType: "Tatkal";
+    fareType: string;
     price: number;
 }
 

@@ -5,6 +5,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
+// from/to — коды станций NDLS, LJN; в селекте показываем имя
 interface SearchState {
     from: string;
     to: string;

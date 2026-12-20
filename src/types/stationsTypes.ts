@@ -1,6 +1,6 @@
 /**
  * Станция из внешнего списка: название и код (NDLS, LJN…).
- * В Redux хранится только выбранная строка from/to, не весь список.
+ * В Redux хранится код from/to, в селекте показывается name.
  */
 export interface Station {
     code: string,

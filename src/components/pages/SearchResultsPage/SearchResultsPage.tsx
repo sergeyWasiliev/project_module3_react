@@ -1,13 +1,78 @@
 /**
- * Результаты поиска: та же форма (данные уже в searchForm), промо и список поездов из Redux.
+ * Результаты поиска: та же форма, промо и поезда по выбранным станциям и дате.
  */
+import { useEffect } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import TicketsSearchForm from '../../search/TicketsSearchForm/TicketsSearchForm.tsx'
 import TrainCardsContainer from '../../search-results/TrainCardsContainer/TrainCardsContainer.tsx'
 import SearchResultsPromoContainer from '../../search-results/SearchResultsPromoContainer/SearchResultsPromoContainer.tsx'
 import BookingPolicyLinks from '../../shared/BookingPolicyLinks/BookingPolicyLinks.tsx'
+import { getStations } from '../../../api/stationsAPI.ts'
+import { getTrains } from '../../../api/trainsAPI.ts'
+import { searchTrains } from '../../../utils/searchTrains.ts'
+import { useAppDispatch, useAppSelector } from '../../../store/hook.ts'
+import {
+  setTrains,
+  setTrainsError,
+  setTrainsLoading,
+} from '../../../store/slices/searchResultsSlice.ts'
 import s from './SearchResultsPage.module.css'
 
 export default function SearchResultsPage() {
+  const dispatch = useAppDispatch()
+  const { from, to, departureDate } = useAppSelector((state) => state.searchForm)
+
+  const stationsQuery = useQuery({
+    queryKey: ['stations'],
+    queryFn: getStations,
+  })
+  // Тот же кэш, что уже начала качать форма поиска
+  const trainsQuery = useQuery({
+    queryKey: ['trains'],
+    queryFn: getTrains,
+    staleTime: Infinity,
+  })
+
+  // Когда расписание и станции готовы — фильтруем и кладём карточки в Redux
+  useEffect(() => {
+    if (!departureDate) {
+      return
+    }
+
+    if (stationsQuery.isLoading || trainsQuery.isLoading) {
+      dispatch(setTrainsLoading(true))
+      return
+    }
+
+    if (stationsQuery.isError || trainsQuery.isError || !trainsQuery.data || !stationsQuery.data) {
+      dispatch(setTrainsError('Failed to load trains. Please try again.'))
+      return
+    }
+
+    dispatch(
+      setTrains(
+        searchTrains({
+          trains: trainsQuery.data,
+          stations: stationsQuery.data,
+          fromCode: from,
+          toCode: to,
+          departureDate,
+        }),
+      ),
+    )
+  }, [
+    departureDate,
+    dispatch,
+    from,
+    stationsQuery.data,
+    stationsQuery.isError,
+    stationsQuery.isLoading,
+    to,
+    trainsQuery.data,
+    trainsQuery.isError,
+    trainsQuery.isLoading,
+  ])
+
   return (
     <main className={s.page}>
       <section className={s.search_section}>

@@ -3,6 +3,7 @@
  */
 import './App.css'
 import s from './App.module.css'
+import { useLayoutEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import SearchFlowLayout from './components/routing/SearchFlowLayout.tsx'
 import HomePage from './components/pages/HomePage/HomePage.tsx'
@@ -27,6 +28,11 @@ export default function App() {
         location.pathname === '/success'
 
     const headerPage: HeaderPage = isHome ? 'home_page' : 'all_pages'
+
+    // Новая страница открывается сверху, а не с прошлой прокрутки
+    useLayoutEffect(() => {
+        window.scrollTo(0, 0)
+    }, [location.pathname])
 
     return (
         <div className={s.app}>

@@ -1,6 +1,6 @@
 /**
  * Загрузка списка станций с GitHub.
- * В Redux не пишется: результат кэширует React Query в TicketsSearchForm.
+ * В Redux пишется только выбранный code: результат кэширует React Query в TicketsSearchForm.
  */
 import type { Station } from "../types/stationsTypes";
 

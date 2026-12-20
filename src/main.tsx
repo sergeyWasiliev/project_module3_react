@@ -1,7 +1,7 @@
 /**
  * Точка входа.
  * Provider — доступ к Redux из любого компонента.
- * QueryClientProvider — кэш запросов (список станций).
+ * QueryClientProvider — кэш запросов (станции и расписание поездов).
  * BrowserRouter — адреса страниц (/search-results и т.д.).
  */
 import { StrictMode } from 'react'

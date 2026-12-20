@@ -1,9 +1,9 @@
 /**
  * Список поездов для экрана результатов.
- * Без API: при старте подставляется статический массив из data/trainsSearchResults.
+ * Сюда пишется уже отфильтрованная выдача после поиска.
  */
 import { createSlice } from "@reduxjs/toolkit"
-import {trainsSearchResults} from "../data/trainsSearchResults.ts";
+import type { PayloadAction } from "@reduxjs/toolkit"
 import type { Train } from "../../types/trainsTypes"
 
 interface TrainsState {
@@ -13,7 +13,7 @@ interface TrainsState {
 }
 
 const initialState: TrainsState = {
-    trains: trainsSearchResults,
+    trains: [],
     loading: false,
     error: null
 }
@@ -21,8 +21,29 @@ const initialState: TrainsState = {
 const trainsSearchResultsSlice = createSlice({
     name: "trainsSearchResults",
     initialState,
-  // Заготовка под будущий запрос: пока поезда не обновляем из кода
-    reducers: {},
+    reducers: {
+        // Пока качается trains.json или считается фильтр
+        setTrainsLoading(state, action: PayloadAction<boolean>) {
+            state.loading = action.payload
+            if (action.payload) {
+                state.error = null
+            }
+        },
+        // Расписание не скачалось
+        setTrainsError(state, action: PayloadAction<string>) {
+            state.loading = false
+            state.error = action.payload
+            state.trains = []
+        },
+        // Готовый список поездов для выбранных станций и даты
+        setTrains(state, action: PayloadAction<Train[]>) {
+            state.trains = action.payload
+            state.loading = false
+            state.error = null
+        },
+    },
 })
+
+export const { setTrainsLoading, setTrainsError, setTrains } = trainsSearchResultsSlice.actions
 
 export default trainsSearchResultsSlice.reducer
