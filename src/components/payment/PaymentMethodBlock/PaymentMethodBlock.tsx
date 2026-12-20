@@ -3,12 +3,12 @@
  * Выбор способа — локальный state (в Redux не пишем).
  */
 import { useState } from 'react'
-import BookingCheckoutActions from '../../../shared/BookingCheckoutActions/BookingCheckoutActions.tsx'
-import BitcoinLogo from '../../payment-method/BitcoinLogo/BitcoinLogo.tsx'
-import CardBrandLogos from '../../payment-method/CardBrandLogos/CardBrandLogos.tsx'
-import PayPalLogo from '../../payment-method/PayPalLogo/PayPalLogo.tsx'
-import CreditCardFields from '../../payment-method/CreditCardFields/CreditCardFields.tsx'
-import RadioOption from '../../payment-method/RadioOption/RadioOption.tsx'
+import BookingCheckoutActions from '../../shared/BookingCheckoutActions/BookingCheckoutActions.tsx'
+import BitcoinLogo from '../BitcoinLogo/BitcoinLogo.tsx'
+import CardBrandLogos from '../CardBrandLogos/CardBrandLogos.tsx'
+import PayPalLogo from '../PayPalLogo/PayPalLogo.tsx'
+import CreditCardFields from '../CreditCardFields/CreditCardFields.tsx'
+import RadioOption from '../RadioOption/RadioOption.tsx'
 import s from './PaymentMethodBlock.module.css'
 
 // Способ оплаты живёт в локальном state этого блока, не в Redux

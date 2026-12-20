@@ -5,11 +5,11 @@
  * На payment те же блоки, но без кнопок Continue/Cancel (showCheckoutActions = false).
  */
 import { useCallback } from 'react'
-import offerTagIcon from '../../../../media/offer-tag-icon.svg'
-import type { BillDetails } from '../../billing/buildBillDetails.ts'
-import { findPromoByCode, PROMO_OFFERS } from '../../billing/promoCodes.ts'
-import BookingCheckoutActions from '../../../shared/BookingCheckoutActions/BookingCheckoutActions.tsx'
-import { formatRupee } from '../../../../utils/formatRupee.ts'
+import offerTagIcon from '../../../media/offer-tag-icon.svg'
+import type { BillDetails } from '../buildBillDetails.ts'
+import { findPromoByCode, PROMO_OFFERS } from '../promoCodes.ts'
+import BookingCheckoutActions from '../../shared/BookingCheckoutActions/BookingCheckoutActions.tsx'
+import { formatRupee } from '../../../utils/formatRupee.ts'
 import s from './OffersBillContainer.module.css'
 
 export interface OffersBillContainerProps {

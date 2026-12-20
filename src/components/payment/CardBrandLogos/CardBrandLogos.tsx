@@ -1,8 +1,8 @@
 /**
  * Visa и Mastercard справа у способа «Credit Card».
  */
-import visaLogo from '../../../../media/payment-visa.svg'
-import mastercardLogo from '../../../../media/payment-mastercard.svg'
+import visaLogo from '../../../media/payment-visa.svg'
+import mastercardLogo from '../../../media/payment-mastercard.svg'
 import s from './CardBrandLogos.module.css'
 
 export default function CardBrandLogos() {

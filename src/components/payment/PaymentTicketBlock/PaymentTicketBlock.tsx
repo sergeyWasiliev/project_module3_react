@@ -2,10 +2,10 @@
  * Общая карточка билета на оплате: посадка + пассажиры + email.
  * Склеивает три части в один article.
  */
-import BoardingDetailsCard from '../../../review-booking/BoardingDetailsCard/BoardingDetailsCard.tsx'
+import BoardingDetailsCard from '../../review-booking/BoardingDetailsCard/BoardingDetailsCard.tsx'
 import PaymentTravellerDetails from '../PaymentTravellerDetails/PaymentTravellerDetails.tsx'
-import type { PaymentTicketSummary } from '../../buildPaymentTicketSummary.ts'
-import type { Train, TrainClass } from '../../../../types/trainsTypes.ts'
+import type { PaymentTicketSummary } from '../buildPaymentTicketSummary.ts'
+import type { Train, TrainClass } from '../../../types/trainsTypes.ts'
 import s from './PaymentTicketBlock.module.css'
 
 export interface PaymentTicketBlockProps {

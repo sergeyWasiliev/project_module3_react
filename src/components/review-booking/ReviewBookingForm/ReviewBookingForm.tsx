@@ -5,10 +5,10 @@ import { type FormEvent, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import BoardingDetailsCard from '../BoardingDetailsCard/BoardingDetailsCard.tsx'
 import PassengerContactCard from '../PassengerContactCard/PassengerContactCard.tsx'
-import MealAddOnsContainer from '../meal-add-ons/MealAddOnsContainer/MealAddOnsContainer.tsx'
-import OffersBillContainer from '../offers-and-bill/OffersBillContainer/OffersBillContainer.tsx'
+import MealAddOnsContainer from '../MealAddOnsContainer/MealAddOnsContainer.tsx'
+import OffersBillContainer from '../OffersBillContainer/OffersBillContainer.tsx'
 import BookingPolicyLinks from '../../shared/BookingPolicyLinks/BookingPolicyLinks.tsx'
-import { buildBillDetails } from '../billing/buildBillDetails.ts'
+import { buildBillDetails } from '../buildBillDetails.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hook.ts'
 import {
   setExtraBaggageAdded,

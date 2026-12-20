@@ -4,7 +4,7 @@
 import type {
   PaymentExtraServiceRow,
   PaymentTravellerRow,
-} from '../../buildPaymentTicketSummary.ts'
+} from '../buildPaymentTicketSummary.ts'
 import s from './PaymentTravellerDetails.module.css'
 
 export interface PaymentTravellerDetailsProps {
