@@ -47,7 +47,7 @@ export default function SuccessPageContent() {
     }
     return buildBillDetails({
       baseFare: booking.travelClass.price,
-      addedMealIds: new Set(checkout.addedMealIds),
+      addedMealIds: checkout.addedMealIds,
       extraBaggageAdded: checkout.extraBaggageAdded,
       promoCode: checkout.promoCode,
     })
@@ -57,6 +57,7 @@ export default function SuccessPageContent() {
     return <Navigate to="/" replace />
   }
 
+  // Второй замок: /success только после Continue на review
   if (!bookingDraft.paymentAllowed) {
     return (
       <Navigate to={`/review-booking/${trainId}/${classCode}`} replace />

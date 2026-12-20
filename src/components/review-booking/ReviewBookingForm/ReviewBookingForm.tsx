@@ -34,11 +34,6 @@ export default function ReviewBookingForm({
   // Текст анкет, еда и промокод — из черновика, его уже подготовили до показа формы
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
 
-  const addedMealIds = useMemo(
-    () => new Set(bookingDraft.addedMealIds),
-    [bookingDraft.addedMealIds],
-  )
-
   const toggleMeal = useCallback(
     (id: string) => {
       dispatch(toggleMealId(id))
@@ -58,13 +53,13 @@ export default function ReviewBookingForm({
     () =>
       buildBillDetails({
         baseFare: travelClass.price,
-        addedMealIds,
+        addedMealIds: bookingDraft.addedMealIds,
         extraBaggageAdded: bookingDraft.extraBaggageAdded,
         promoCode: bookingDraft.promoCode,
       }),
     [
       travelClass.price,
-      addedMealIds,
+      bookingDraft.addedMealIds,
       bookingDraft.extraBaggageAdded,
       bookingDraft.promoCode,
     ],
@@ -94,7 +89,10 @@ export default function ReviewBookingForm({
           }
         />
       ))}
-      <MealAddOnsContainer addedIds={addedMealIds} onToggleMeal={toggleMeal} />
+      <MealAddOnsContainer
+        addedIds={bookingDraft.addedMealIds}
+        onToggleMeal={toggleMeal}
+      />
       <OffersBillContainer
         bill={bill}
         extraBaggageAdded={bookingDraft.extraBaggageAdded}

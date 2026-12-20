@@ -1,5 +1,5 @@
 /**
- * Сетка блюд. Какие id уже в заказе — набор addedIds из bookingDraft.
+ * Сетка блюд. Какие id уже в заказе — список addedIds из bookingDraft.
  * Клик вызывает onToggleMeal, родитель делает dispatch(toggleMealId).
  */
 import { useCallback } from 'react'
@@ -8,7 +8,7 @@ import { MEAL_ADD_ON_ITEMS } from './mealAddOnItems.ts'
 import s from './MealAddOnsContainer.module.css'
 
 export interface MealAddOnsContainerProps {
-  addedIds: ReadonlySet<string>
+  addedIds: readonly string[]
   onToggleMeal: (id: string) => void
 }
 
@@ -31,7 +31,7 @@ export default function MealAddOnsContainer({
             <MealAddOnCard
               key={item.id}
               item={item}
-              isAdded={addedIds.has(item.id)}
+              isAdded={addedIds.includes(item.id)}
               onToggle={() => toggleMeal(item.id)}
             />
           ))}

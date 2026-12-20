@@ -34,7 +34,7 @@ export default function App() {
             <div className={isHome ? undefined : s.content_light}>
                 <Routes>
                     <Route path="/" element={<HomePage />} />
-                    {/* Дочерние маршруты доступны только после заполненного поиска */}
+                    {/* Первый замок: results, review, payment и success только после поиска */}
                     <Route element={<SearchFlowLayout />}>
                         <Route path="/search-results" element={<SearchResultsPage />} />
                         <Route

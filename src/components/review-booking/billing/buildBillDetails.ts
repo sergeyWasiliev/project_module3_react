@@ -26,7 +26,7 @@ export interface BillDetails {
 
 export interface BuildBillDetailsInput {
   baseFare: number
-  addedMealIds: ReadonlySet<string>
+  addedMealIds: readonly string[]
   extraBaggageAdded: boolean
   promoCode: string
 }
@@ -45,7 +45,7 @@ export function buildBillDetails({
   let subtotal = baseFare
 
   for (const item of MEAL_ADD_ON_ITEMS) {
-    if (!addedMealIds.has(item.id)) {
+    if (!addedMealIds.includes(item.id)) {
       continue
     }
     lines.push({ label: item.name, amount: formatRupee(item.amount) })
