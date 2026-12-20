@@ -18,7 +18,7 @@ export interface BookingDraftState {
   addedMealIds: string[]
   extraBaggageAdded: boolean
   promoCode: string
-  // true только после Continue на review — guard для /payment
+  // После Book Now на review можно открыть /payment
   paymentAllowed: boolean
 }
 

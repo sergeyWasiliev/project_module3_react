@@ -1,6 +1,5 @@
 /**
- * Сетка блюд. Какие id уже в заказе — список addedIds из bookingDraft.
- * Клик вызывает onToggleMeal, родитель делает dispatch(toggleMealId).
+ * Блок выбора блюд на review.
  */
 import { useCallback } from 'react'
 import MealAddOnCard from '../MealAddOnCard/MealAddOnCard.tsx'

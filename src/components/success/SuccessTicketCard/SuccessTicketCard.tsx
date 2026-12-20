@@ -1,5 +1,5 @@
 /**
- * Карточка билета на Success: маршрут и пассажиры без фона payment-блока.
+ * Билет на экране success.
  */
 import type { PaymentTicketSummary } from '../../payment/buildPaymentTicketSummary.ts'
 import type { Train, TrainClass } from '../../../types/trainsTypes.ts'

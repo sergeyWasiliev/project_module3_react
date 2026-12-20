@@ -1,6 +1,5 @@
 /**
- * Узкий снимок пассажира и допов для сводки на payment и success.
- * Это не store, а форма данных между функциями.
+ * Типы для сводки билета на payment и success.
  */
 export type PaymentPassengerSnapshot = {
   fullName: string

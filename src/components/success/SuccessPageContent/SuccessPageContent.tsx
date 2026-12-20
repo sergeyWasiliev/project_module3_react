@@ -1,7 +1,5 @@
 /**
- * Контент Success: иллюстрация, билет, QR-код.
- * Данные из bookingDraft; доступ после оплаты (paymentAllowed).
- * Review смотрит URL, payment и success смотрят черновик.
+ * Экран успешного бронирования: иллюстрация, билет, штрихкод.
  */
 import { useMemo } from 'react'
 import { Navigate } from 'react-router-dom'
@@ -57,7 +55,6 @@ export default function SuccessPageContent() {
     return <Navigate to="/" replace />
   }
 
-  // Второй замок: /success только после Continue на review
   if (!bookingDraft.paymentAllowed) {
     return (
       <Navigate to={`/review-booking/${trainId}/${classCode}`} replace />

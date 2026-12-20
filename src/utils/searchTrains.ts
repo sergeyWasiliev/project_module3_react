@@ -1,7 +1,6 @@
 /**
- * Фильтр поездов по кодам станций и дате, сборка карточки для экрана results.
- * Классы, цена и места в API нет — считаем их стабильно от номера поезда и времени в пути.
- * В фильтр входят все типы поездов. На экран отдаём не больше пяти.
+ * Поиск поездов по станциям и дате, сборка карточек для /search-results.
+ * Классы и цены в API нет — задаём сами, одинаково на всех шагах брони.
  */
 import { addDays, format } from 'date-fns'
 import type { Station } from '../types/stationsTypes.ts'
@@ -16,7 +15,7 @@ import { parseTicketDate } from '../components/search/DateRangePicker/dateRangeF
 const DAY_KEYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'] as const
 const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
 const CLASS_TYPES = ['3A', '2A', '1A'] as const
-const MAX_SEARCH_RESULTS = 5
+const MAX_SEARCH_RESULTS = 20
 
 interface SearchTrainsInput {
   trains: TrainApiRecord[]
@@ -238,7 +237,6 @@ export function searchTrains({
   const result: Train[] = []
 
   for (const train of trains) {
-    // Тип поезда не отсекаем: в поиск идут все составы, которые ходят в этот день
     if (!train.runningDays[weekday]) {
       continue
     }
@@ -260,7 +258,6 @@ export function searchTrains({
       result.push(card)
     }
 
-    // Для учебной выдачи хватает небольшой выборки
     if (result.length === MAX_SEARCH_RESULTS) {
       break
     }

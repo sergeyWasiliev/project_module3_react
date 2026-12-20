@@ -1,9 +1,6 @@
 /**
- * Форма поиска.
- * Читает и пишет Redux searchForm: города, даты, пассажиры, round trip.
- * Список станций и расписание поездов берёт из React Query, полные списки в store не кладёт.
- * Второй селект показывает только станции, до которых с первой ходит минимум три поезда.
- * Submit не бронирует билет — только проверяет поля и открывает /search-results.
+ * Форма поиска билетов.
+ * Станции с датой — в store; расписание подтягивается с сервера и кэшируется.
  */
 import { type SubmitEvent, useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -42,10 +39,8 @@ function weekdayFromDate(departureDate: string | null): keyof TrainApiRunningDay
 
 export default function TicketsSearchForm({ page }: Props) {
     const navigate = useNavigate()
-    // dispatch пишет в Redux. useAppSelector читает уже сохранённые поля поиска
     const dispatch = useAppDispatch()
 
-    // В store коды станций — на /search-results селекты покажут те же пункты
     const from = useAppSelector((store) => store.searchForm.from)
     const to = useAppSelector((store) => store.searchForm.to)
 
@@ -58,13 +53,11 @@ export default function TicketsSearchForm({ page }: Props) {
     const [dateError, setDateError] = useState('')
     const weekday = weekdayFromDate(departureDate)
 
-    // Станции с сервера, кэш React Query (ключ 'stations'), в Redux список не кладём
     const { data: stations, isError, isLoading } = useQuery({
         queryKey: ['stations'],
         queryFn: getStations,
     })
 
-    // Расписание тяжёлое: качаем один раз и держим в кэше React Query
     const {
         data: trains,
         isLoading: isTrainsLoading,
@@ -75,7 +68,6 @@ export default function TicketsSearchForm({ page }: Props) {
         staleTime: Infinity,
     })
 
-    // В списках станции, до которых ходит минимум три поезда
     const routeStations = useMemo(() => {
         if (!stations || !trains) {
             return undefined
@@ -200,7 +192,6 @@ export default function TicketsSearchForm({ page }: Props) {
             </div>
 
             <div className={s.cities_row}>
-                {/* from/to — коды из Redux; в списке видны имена станций */}
                 <SelectInput
                     label="Departure"
                     value={from}

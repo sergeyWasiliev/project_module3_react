@@ -1,5 +1,5 @@
 /**
- * Типизированные хуки Redux (useAppDispatch / useAppSelector).
+ * useAppDispatch и useAppSelector с типами нашего store.
  */
 import {
     useDispatch,
@@ -9,7 +9,6 @@ import {
 
 import type { RootState, AppDispatch } from './store'
 
-// Обычные хуки Redux, но с типами нашего store: подсказки знают поля searchForm и bookingDraft
 export const useAppDispatch = () => useDispatch<AppDispatch>()
 
 export const useAppSelector: TypedUseSelectorHook<RootState> =

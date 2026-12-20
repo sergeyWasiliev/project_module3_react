@@ -1,6 +1,4 @@
-/**
- * Логотип Bitcoin в trailing у соответствующего radio.
- */
+/** Логотип Bitcoin. */
 import bitcoinLogo from '../../../media/bitcoin.png'
 import s from './BitcoinLogo.module.css'
 

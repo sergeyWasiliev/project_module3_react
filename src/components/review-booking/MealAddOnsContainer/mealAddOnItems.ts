@@ -1,6 +1,5 @@
 /**
- * Меню блюд: id, название, цена, картинка.
- * id — то, что хранится в bookingDraft.addedMealIds.
+ * Список блюд для meal add-ons.
  */
 import mealPaneerImage from '../../../media/meal-paneer-tikka.png'
 import mealChickenImage from '../../../media/meal-tandoori-chicken.png'

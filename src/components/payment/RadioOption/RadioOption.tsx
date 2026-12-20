@@ -1,6 +1,5 @@
 /**
- * Одна опция radio для оплаты и похожих списков.
- * trailing — логотипы справа; children показываются только когда checked (поля карты и т.д.).
+ * Строка выбора способа оплаты (radio).
  */
 import { type ReactNode } from 'react'
 import s from './RadioOption.module.css'

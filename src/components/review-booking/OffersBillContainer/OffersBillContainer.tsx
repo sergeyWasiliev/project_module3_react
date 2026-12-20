@@ -1,8 +1,6 @@
 /**
- * Offers, промокод, багаж и строки чека.
- * Сам чек не считает: получает готовый bill. Промокод и багаж меняет через колбэки родителя,
- * а родитель пишет их в bookingDraft.
- * На payment те же блоки, но без кнопок Continue/Cancel (showCheckoutActions = false).
+ * Офферы, промокод, багаж и строки чека.
+ * Используется на review и payment.
  */
 import { useCallback } from 'react'
 import offerTagIcon from '../../../media/offer-tag-icon.svg'
@@ -33,7 +31,6 @@ export default function OffersBillContainer({
 }: OffersBillContainerProps) {
   const activePromo = findPromoByCode(promoCode)
 
-  // Apply подставляет код в то же поле, что и ручной ввод. Второй код заменяет первый
   const applyOffer = useCallback(
     (code: string) => {
       onPromoCodeChange(code)

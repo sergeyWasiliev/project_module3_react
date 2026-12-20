@@ -1,4 +1,4 @@
-/** Два промо-баннера рядом. К поиску и Redux не подключены. */
+/** Два промо-баннера на search-results. */
 import planningImage from '../../../media/search-promo-planning-holidays.png'
 import tourismImage from '../../../media/search-promo-train-tourism.png'
 import SearchPromoBanner from '../SearchPromoBanner/SearchPromoBanner.tsx'

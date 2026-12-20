@@ -17,7 +17,6 @@ function addTrainCount(counts: Map<string, number>, code: string) {
   counts.set(code, (counts.get(code) ?? 0) + 1)
 }
 
-// В списке оставляем станцию, только если до неё ходит минимум три поезда
 function codesWithMinTrains(counts: Map<string, number>): Set<string> {
   const codes = new Set<string>()
   for (const [code, count] of counts) {
@@ -28,7 +27,6 @@ function codesWithMinTrains(counts: Map<string, number>): Set<string> {
   return codes
 }
 
-// Станции, до которых по расписанию ходит хотя бы три поезда
 export function collectRouteStationCodes(trains: TrainApiRecord[]): Set<string> {
   const counts = new Map<string, number>()
   for (const train of trains) {
@@ -44,7 +42,6 @@ export function collectRouteStationCodes(trains: TrainApiRecord[]): Set<string> 
   return codesWithMinTrains(counts)
 }
 
-// Станции, куда с fromCode можно уехать минимум тремя поездами
 export function collectReachableCodes(
   trains: TrainApiRecord[],
   fromCode: string,
@@ -74,7 +71,6 @@ export function collectReachableCodes(
   return codesWithMinTrains(counts)
 }
 
-// Станции, с которых на toCode ходит минимум три поезда
 export function collectOriginCodes(
   trains: TrainApiRecord[],
   toCode: string,

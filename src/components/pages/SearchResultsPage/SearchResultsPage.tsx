@@ -26,14 +26,12 @@ export default function SearchResultsPage() {
     queryKey: ['stations'],
     queryFn: getStations,
   })
-  // Тот же кэш, что уже начала качать форма поиска
   const trainsQuery = useQuery({
     queryKey: ['trains'],
     queryFn: getTrains,
     staleTime: Infinity,
   })
 
-  // Когда расписание и станции готовы — фильтруем и кладём карточки в Redux
   useEffect(() => {
     if (!departureDate) {
       return

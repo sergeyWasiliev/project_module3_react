@@ -1,6 +1,5 @@
 /**
- * Готовит текст билета: имя, возраст если есть дата, услуги, email если заполнен.
- * Пустые поля не подменяются заглушками и на экране не показываются.
+ * Текст билета на payment и success: пассажиры, допы, email.
  */
 import { MEAL_ADD_ON_ITEMS } from '../review-booking/MealAddOnsContainer/mealAddOnItems.ts'
 import { formatPassengerAgeLabel } from '../../utils/formatPassengerAgeLabel.ts'

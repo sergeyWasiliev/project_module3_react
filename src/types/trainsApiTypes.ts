@@ -1,7 +1,5 @@
 /**
- * Поезд и остановка из GitHub trains.json.
- * В файл нет классов и цен — их собирает поиск уже для карточки.
- * В кэш React Query попадают только записи с числовым trainNumber.
+ * Формат поезда и остановки в trains.json.
  */
 export interface TrainApiStationStop {
   sequence: number

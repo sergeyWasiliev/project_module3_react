@@ -1,6 +1,5 @@
 /**
- * Общая карточка билета на оплате: посадка + пассажиры + email.
- * Склеивает три части в один article.
+ * Билет на оплате: посадка, пассажиры, email.
  */
 import BoardingDetailsCard from '../../review-booking/BoardingDetailsCard/BoardingDetailsCard.tsx'
 import PaymentTravellerDetails from '../PaymentTravellerDetails/PaymentTravellerDetails.tsx'

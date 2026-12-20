@@ -1,5 +1,5 @@
 /**
- * Два промокода из макета. Новый код заменяет старый — в store лежит одна строка promoCode.
+ * Промокоды BOOKNOW и FIRSTTIME.
  */
 export const PROMO_BOOKNOW_MAX_DISCOUNT = 100
 
@@ -38,7 +38,7 @@ export function findPromoByCode(input: string): PromoOffer | undefined {
   return PROMO_OFFERS.find((offer) => offer.code === normalized)
 }
 
-/** Скидка считается от subtotal (база + еда + багаж), без GST. */
+// Скидка от суммы билета, еды и багажа, без налога
 export function calculatePromoDiscount(
   subtotal: number,
   promo: PromoOffer,

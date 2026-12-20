@@ -1,6 +1,5 @@
 /**
- * Список карточек поездов.
- * Читает уже отфильтрованный trainsSearchResults из Redux.
+ * Список карточек поездов на /search-results.
  */
 import s from './TrainCardsContainer.module.css'
 import { useAppSelector } from '../../../store/hook.ts'

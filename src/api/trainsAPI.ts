@@ -1,6 +1,5 @@
 /**
- * Загрузка расписания поездов с GitHub.
- * React Query кэширует список; в кэш попадают только поезда с числовым номером.
+ * Загрузка trains.json; оставляем поезда с числовым номером.
  */
 import type { TrainApiRecord } from '../types/trainsApiTypes.ts'
 

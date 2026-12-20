@@ -1,5 +1,5 @@
 /**
- * Подпись + поле ввода. Значение контролирует родитель (обычно Redux).
+ * Подпись и поле ввода.
  */
 import type { InputHTMLAttributes } from 'react'
 import s from './FormInput.module.css'

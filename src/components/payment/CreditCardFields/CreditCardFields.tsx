@@ -1,5 +1,5 @@
 /**
- * Четыре поля карты внутри RadioOption (children), только при выбранной карте.
+ * Поля банковской карты.
  */
 import FormInput from '../../shared/FormInput/FormInput.tsx'
 import s from './CreditCardFields.module.css'

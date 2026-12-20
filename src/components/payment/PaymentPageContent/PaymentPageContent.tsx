@@ -1,7 +1,5 @@
 /**
- * Контент страницы оплаты: билет, чек, способ оплаты.
- * Данные из bookingDraft; доступ только при paymentAllowed после Continue на review.
- * Review смотрит URL, payment и success смотрят черновик.
+ * Страница оплаты: билет, чек и способ оплаты.
  */
 import { type FormEvent, useCallback, useMemo } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
@@ -24,7 +22,6 @@ import s from './PaymentPageContent.module.css'
 export default function PaymentPageContent() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  // Поезд — из статического списка. Заказ — из черновика
   const trains = useAppSelector((state) => state.trainsSearchResults.trains)
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
 
@@ -92,7 +89,6 @@ export default function PaymentPageContent() {
     return <Navigate to="/" replace />
   }
 
-  // Второй замок: /payment только после Continue на review
   if (!bookingDraft.paymentAllowed) {
     return (
       <Navigate to={`/review-booking/${trainId}/${classCode}`} replace />
@@ -119,7 +115,6 @@ export default function PaymentPageContent() {
           travelClass={booking.travelClass}
           summary={ticketSummary}
         />
-        {/* На оплате тот же чек, что на review, но без кнопок Continue/Cancel */}
         <OffersBillContainer
           bill={bill}
           extraBaggageAdded={checkout.extraBaggageAdded}

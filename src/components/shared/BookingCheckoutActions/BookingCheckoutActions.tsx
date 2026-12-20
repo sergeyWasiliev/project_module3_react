@@ -1,5 +1,5 @@
 /**
- * Кнопки внизу формы. На review: Continue и Cancel. На оплате: Pay и Cancel.
+ * Кнопки Book Now и Cancel внизу формы.
  */
 import securitySafetyIcon from '../../../media/ic-security-safety.png'
 import s from './BookingCheckoutActions.module.css'

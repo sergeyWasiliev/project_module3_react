@@ -28,7 +28,6 @@ export default function ClassCard({
   const availabilityLabel =
     status === 'available' ? `Avl - ${availabilityCode}` : `WL - ${availabilityCode}`
 
-  // Черновик готовим до перехода: на review анкеты уже есть, поезд страница всё равно читает из URL
   const handleSelectClass = () => {
     dispatch(
       ensureBookingDraft({

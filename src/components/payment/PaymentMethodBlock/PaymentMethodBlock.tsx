@@ -1,6 +1,5 @@
 /**
- * Блок «Payment Method» на странице оплаты: три способа, поля карты, кнопки Book/Cancel.
- * Выбор способа — локальный state (в Redux не пишем).
+ * Способ оплаты: карта, PayPal или Bitcoin.
  */
 import { useState } from 'react'
 import BookingCheckoutActions from '../../shared/BookingCheckoutActions/BookingCheckoutActions.tsx'
@@ -11,7 +10,6 @@ import CreditCardFields from '../CreditCardFields/CreditCardFields.tsx'
 import RadioOption from '../RadioOption/RadioOption.tsx'
 import s from './PaymentMethodBlock.module.css'
 
-// Способ оплаты живёт в локальном state этого блока, не в Redux
 const PAYMENT_METHOD_CREDIT_CARD = 'credit_card'
 const PAYMENT_METHOD_PAYPAL = 'paypal'
 const PAYMENT_METHOD_BITCOIN = 'bitcoin'
@@ -50,7 +48,6 @@ export default function PaymentMethodBlock({ onCancel }: PaymentMethodBlockProps
           checked={isCreditCard}
           onChange={(value) => setPaymentMethod(value as PaymentMethodId)}
           variant="panel"
-          // Логотипы брендов только у выбранного способа
           trailing={isCreditCard ? <CardBrandLogos /> : undefined}
         >
           <CreditCardFields />

@@ -1,5 +1,5 @@
 /**
- * Карточка одного блюда. Кнопка Add / Remove только сообщает id родителю.
+ * Одно блюдо в блоке meal add-ons.
  */
 import s from './MealAddOnCard.module.css'
 import type { MealAddOnItem } from '../MealAddOnsContainer/mealAddOnItems.ts'

@@ -1,5 +1,5 @@
 /**
- * Форма на review: пассажиры, еда, чек в bookingDraft; Continue открывает /payment через paymentAllowed.
+ * Форма review: пассажиры, еда, чек и переход на оплату.
  */
 import { type FormEvent, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -31,7 +31,6 @@ export default function ReviewBookingForm({
 }: ReviewBookingFormProps) {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  // Текст анкет, еда и промокод — из черновика, его уже подготовили до показа формы
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
 
   const toggleMeal = useCallback(

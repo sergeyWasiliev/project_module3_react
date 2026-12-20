@@ -1,7 +1,5 @@
 /**
- * Календарь дат туда и обратно.
- * Пока пользователь не нажал Apply, даты живут только здесь.
- * Apply вызывает onCommitDeparture / onCommitReturn — родитель пишет их в searchForm.
+ * Календарь дат туда и обратно; в форму попадают после Apply.
  */
 import { useEffect, useRef, useState } from 'react'
 import { isSameDay, startOfToday } from 'date-fns'
@@ -35,7 +33,6 @@ export default function DateRangePicker({
   const wrapperRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
 
-  // Черновик календаря. В Redux даты попадут только после Apply
   const [draftRange, setDraftRange] = useState<DateRange | undefined>()
   const [draftSingle, setDraftSingle] = useState<Date | undefined>()
 

@@ -1,6 +1,4 @@
-/**
- * Логотип PayPal в trailing у соответствующего radio.
- */
+/** Логотип PayPal. */
 import paypalLogo from '../../../media/PayPal-Logo.png'
 import s from './PayPalLogo.module.css'
 

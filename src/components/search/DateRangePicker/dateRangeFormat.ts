@@ -1,10 +1,8 @@
 /**
- * Строка даты в полях формы и обратно в объект Date для календаря.
- * В Redux searchForm дата хранится уже этой строкой, не объектом Date.
+ * Строка даты в полях Depart / Return («1 December 2025»).
  */
 import { format, parse } from 'date-fns'
 
-/** Поля Depart / Return: «1 December 2025». */
 export function formatTicketDate(date: Date): string {
   return format(date, 'd MMMM yyyy')
 }
