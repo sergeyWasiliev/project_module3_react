@@ -1,6 +1,7 @@
 /**
  * Ищет в списке поездов пару «номер поезда + класс».
  * Нужна на review, payment и success, чтобы показать цену и маршрут.
+ * Review смотрит URL, payment и success смотрят черновик.
  */
 import type { Train, TrainClass } from '../types/trainsTypes.ts'
 

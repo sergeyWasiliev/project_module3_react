@@ -1,6 +1,7 @@
 /**
  * Контент Success: иллюстрация, билет, QR-код.
  * Данные из bookingDraft; доступ после оплаты (paymentAllowed).
+ * Review смотрит URL, payment и success смотрят черновик.
  */
 import { useMemo } from 'react'
 import { Navigate } from 'react-router-dom'

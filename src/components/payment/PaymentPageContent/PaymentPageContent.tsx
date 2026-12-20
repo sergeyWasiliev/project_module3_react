@@ -1,8 +1,9 @@
 /**
  * Контент страницы оплаты: билет, чек, способ оплаты.
  * Данные из bookingDraft; доступ только при paymentAllowed после Continue на review.
+ * Review смотрит URL, payment и success смотрят черновик.
  */
-import { type FormEvent, useCallback, useEffect, useMemo } from 'react'
+import { type FormEvent, useCallback, useMemo } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import PaymentConfirmHeading from '../PaymentConfirmHeading/PaymentConfirmHeading.tsx'
 import PaymentTicketBlock from '../blocks/PaymentTicketBlock/PaymentTicketBlock.tsx'
@@ -15,7 +16,6 @@ import type { PaymentPassengerSnapshot } from '../paymentTypes.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hook.ts'
 import { findTrainAndTravelClass } from '../../../utils/findTrainAndTravelClass.ts'
 import {
-  ensureBookingDraft,
   setExtraBaggageAdded,
   setPromoCode,
 } from '../../../store/slices/bookingDraftSlice.ts'
@@ -24,10 +24,9 @@ import s from './PaymentPageContent.module.css'
 export default function PaymentPageContent() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  // Поезд — из статического списка. Заказ — из черновика. Число пассажиров — из поиска
+  // Поезд — из статического списка. Заказ — из черновика
   const trains = useAppSelector((state) => state.trainsSearchResults.trains)
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
-  const passengerCount = useAppSelector((state) => state.searchForm.passengers)
 
   const { trainId, classCode } = bookingDraft
 
@@ -37,19 +36,6 @@ export default function PaymentPageContent() {
     }
     return findTrainAndTravelClass(trains, trainId, classCode)
   }, [trains, trainId, classCode])
-
-  useEffect(() => {
-    if (trainId === null || classCode === null) {
-      return
-    }
-    dispatch(
-      ensureBookingDraft({
-        trainId,
-        classCode,
-        passengerCount: Math.max(passengerCount, 1),
-      }),
-    )
-  }, [trainId, classCode, passengerCount])
 
   const checkout = useMemo(
     () => ({

@@ -1,7 +1,7 @@
 /**
  * Форма на review: пассажиры, еда, чек в bookingDraft; Continue открывает /payment через paymentAllowed.
  */
-import { type FormEvent, useCallback, useEffect, useMemo } from 'react'
+import { type FormEvent, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import BoardingDetailsCard from '../BoardingDetailsCard/BoardingDetailsCard.tsx'
 import PassengerContactCard from '../PassengerContactCard/PassengerContactCard.tsx'
@@ -9,10 +9,8 @@ import MealAddOnsContainer from '../meal-add-ons/MealAddOnsContainer/MealAddOnsC
 import OffersBillContainer from '../offers-and-bill/OffersBillContainer/OffersBillContainer.tsx'
 import BookingPolicyLinks from '../../shared/BookingPolicyLinks/BookingPolicyLinks.tsx'
 import { buildBillDetails } from '../billing/buildBillDetails.ts'
-import { createEmptyPassengerContact } from '../../../types/passengerContactTypes.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hook.ts'
 import {
-  ensureBookingDraft,
   setExtraBaggageAdded,
   setPaymentAllowed,
   setPromoCode,
@@ -33,19 +31,8 @@ export default function ReviewBookingForm({
 }: ReviewBookingFormProps) {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  // Сколько анкет рисовать — из поиска. Текст анкет, еда и промокод — из черновика
-  const passengerCount = useAppSelector((state) => state.searchForm.passengers)
+  // Текст анкет, еда и промокод — из черновика, его уже подготовили до показа формы
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
-
-  const trainId = train.id
-  const classCode = travelClass.type
-
-  // Подготовить или сбросить черновик под этот поезд
-  useEffect(() => {
-    dispatch(
-      ensureBookingDraft({ trainId, classCode, passengerCount }),
-    )
-  }, [trainId, classCode, passengerCount])
 
   const addedMealIds = useMemo(
     () => new Set(bookingDraft.addedMealIds),
@@ -95,24 +82,18 @@ export default function ReviewBookingForm({
   return (
     <form className={s.form} onSubmit={handleSubmit}>
       <BoardingDetailsCard train={train} travelClass={travelClass} />
-      {Array.from({ length: passengerCount }, (_, index) => {
-        const passengerIndex = index + 1
-        const values =
-          bookingDraft.passengers[index] ?? createEmptyPassengerContact()
-
-        return (
-          <PassengerContactCard
-            key={passengerIndex}
-            passengerIndex={passengerIndex}
-            values={values}
-            onFieldChange={(field, value) =>
-              dispatch(
-                updatePassengerField({ passengerIndex, field, value }),
-              )
-            }
-          />
-        )
-      })}
+      {bookingDraft.passengers.map((values, index) => (
+        <PassengerContactCard
+          key={index}
+          passengerIndex={index}
+          values={values}
+          onFieldChange={(field, value) =>
+            dispatch(
+              updatePassengerField({ passengerIndex: index, field, value }),
+            )
+          }
+        />
+      ))}
       <MealAddOnsContainer addedIds={addedMealIds} onToggleMeal={toggleMeal} />
       <OffersBillContainer
         bill={bill}

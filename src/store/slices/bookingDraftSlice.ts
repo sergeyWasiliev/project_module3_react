@@ -56,7 +56,7 @@ const bookingDraftSlice = createSlice({
   name: 'bookingDraft',
   initialState,
   reducers: {
-    // Вызываем при входе на review/payment: привязать черновик к поезду и числу пассажиров
+    // Вызываем при клике по классу: привязать черновик к поезду и числу пассажиров
     ensureBookingDraft(
       state,
       action: PayloadAction<{
@@ -84,7 +84,7 @@ const bookingDraftSlice = createSlice({
         state.passengers = resizePassengers(state.passengers, passengerCount)
       }
     },
-    // Поле в форме пассажира (имя, email, дата); passengerIndex как на UI — с 1
+    // Поле в форме пассажира (имя, email, дата); индекс как в массиве, с 0
     updatePassengerField(
       state,
       action: PayloadAction<{
@@ -94,7 +94,7 @@ const bookingDraftSlice = createSlice({
       }>,
     ) {
       const { passengerIndex, field, value } = action.payload
-      const row = state.passengers[passengerIndex - 1]
+      const row = state.passengers[passengerIndex]
       if (!row) {
         return
       }

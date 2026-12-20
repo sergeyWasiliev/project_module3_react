@@ -29,7 +29,7 @@ export default function PassengerContactCard({
   return (
     <article className={s.card}>
       <header className={s.header}>
-        <h2 className={s.heading}>Passenger {passengerIndex}</h2>
+        <h2 className={s.heading}>Passenger {passengerIndex + 1}</h2>
         <p className={s.subheading}>Please enter your contact info</p>
       </header>
 

@@ -1,7 +1,9 @@
 /**
- * Имена полей анкеты: passenger-1-fullName и т.д.
+ * Имена полей анкеты: у первого пассажира fullName, дальше passenger2-fullName.
  * Нужны браузеру, чтобы отличать пассажиров. В Redux ключ — это поле объекта, не эта строка.
  */
 export function passengerFieldName(passengerIndex: number, base: string): string {
-  return passengerIndex > 1 ? `passenger${passengerIndex}-${base}` : base
+  // На экране пассажиры с 1, в массиве индекс с 0
+  const passengerNumber = passengerIndex + 1
+  return passengerNumber > 1 ? `passenger${passengerNumber}-${base}` : base
 }
