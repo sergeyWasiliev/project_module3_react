@@ -4,7 +4,6 @@
  */
 import BoardingDetailsCard from '../../../review-booking/BoardingDetailsCard/BoardingDetailsCard.tsx'
 import PaymentTravellerDetails from '../PaymentTravellerDetails/PaymentTravellerDetails.tsx'
-import PaymentETicketDelivery from '../PaymentETicketDelivery/PaymentETicketDelivery.tsx'
 import type { PaymentTicketSummary } from '../../buildPaymentTicketSummary.ts'
 import type { Train, TrainClass } from '../../../../types/trainsTypes.ts'
 import s from './PaymentTicketBlock.module.css'
@@ -28,7 +27,10 @@ export default function PaymentTicketBlock({
         extraServices={summary.extraServices}
       />
       {summary.ticketEmail ? (
-        <PaymentETicketDelivery email={summary.ticketEmail} />
+        <p className={s.email_row}>
+          <span className={s.email_label}>E-Tickets will be sent to:</span>
+          <span className={s.email_value}>{summary.ticketEmail}</span>
+        </p>
       ) : null}
     </article>
   )

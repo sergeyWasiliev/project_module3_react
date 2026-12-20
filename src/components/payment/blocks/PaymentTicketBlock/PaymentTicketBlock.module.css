@@ -12,3 +12,25 @@
   background-color: var(--color-primary-10);
   color: var(--color-ink-strong);
 }
+
+/* Строка email для электронного билета. */
+.email_row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.email_label {
+  flex: 1 1 auto;
+}
+
+.email_value {
+  flex-shrink: 0;
+  text-align: right;
+}

@@ -5,10 +5,16 @@
  */
 import { type ChangeEvent } from 'react'
 import FormInput from '../../shared/FormInput/FormInput.tsx'
-import { passengerFieldName } from '../passenger/passengerFieldNames.ts'
 import type { PassengerContactDraft } from '../../../types/passengerContactTypes.ts'
 import type { PassengerContactField } from '../../../store/slices/bookingDraftSlice.ts'
 import s from './PassengerContactCard.module.css'
+
+// Имена полей анкеты: у первого пассажира fullName, дальше passenger2-fullName
+function passengerFieldName(passengerIndex: number, base: string): string {
+  // На экране пассажиры с 1, в массиве индекс с 0
+  const passengerNumber = passengerIndex + 1
+  return passengerNumber > 1 ? `passenger${passengerNumber}-${base}` : base
+}
 
 export interface PassengerContactCardProps {
   passengerIndex: number

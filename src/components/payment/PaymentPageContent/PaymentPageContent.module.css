@@ -1,4 +1,14 @@
 /* Колонка блоков оплаты: билет, чек, способ оплаты. */
+.heading {
+  margin: 0;
+  width: 100%;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--color-primary);
+}
+
 .page_frame {
   display: flex;
   flex-direction: column;

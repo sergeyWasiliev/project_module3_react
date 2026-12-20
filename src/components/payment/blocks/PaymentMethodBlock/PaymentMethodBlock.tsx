@@ -9,14 +9,18 @@ import CardBrandLogos from '../../payment-method/CardBrandLogos/CardBrandLogos.t
 import PayPalLogo from '../../payment-method/PayPalLogo/PayPalLogo.tsx'
 import CreditCardFields from '../../payment-method/CreditCardFields/CreditCardFields.tsx'
 import RadioOption from '../../payment-method/RadioOption/RadioOption.tsx'
-import {
-  PAYMENT_METHOD_BITCOIN,
-  PAYMENT_METHOD_CREDIT_CARD,
-  PAYMENT_METHOD_PAYPAL,
-  PAYMENT_METHOD_RADIO_NAME,
-  type PaymentMethodId,
-} from '../../payment-method/paymentMethodIds.ts'
 import s from './PaymentMethodBlock.module.css'
+
+// Способ оплаты живёт в локальном state этого блока, не в Redux
+const PAYMENT_METHOD_CREDIT_CARD = 'credit_card'
+const PAYMENT_METHOD_PAYPAL = 'paypal'
+const PAYMENT_METHOD_BITCOIN = 'bitcoin'
+const PAYMENT_METHOD_RADIO_NAME = 'payment_method'
+
+type PaymentMethodId =
+  | typeof PAYMENT_METHOD_CREDIT_CARD
+  | typeof PAYMENT_METHOD_PAYPAL
+  | typeof PAYMENT_METHOD_BITCOIN
 
 export interface PaymentMethodBlockProps {
   onCancel: () => void

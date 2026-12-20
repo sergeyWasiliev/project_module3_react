@@ -5,12 +5,12 @@
  */
 import { type FormEvent, useCallback, useMemo } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import PaymentConfirmHeading from '../PaymentConfirmHeading/PaymentConfirmHeading.tsx'
 import PaymentTicketBlock from '../blocks/PaymentTicketBlock/PaymentTicketBlock.tsx'
-import PaymentOffersBillBlock from '../blocks/PaymentOffersBillBlock/PaymentOffersBillBlock.tsx'
+import OffersBillContainer from '../../review-booking/offers-and-bill/OffersBillContainer/OffersBillContainer.tsx'
 import PaymentMethodBlock from '../blocks/PaymentMethodBlock/PaymentMethodBlock.tsx'
 import BookingPolicyLinks from '../../shared/BookingPolicyLinks/BookingPolicyLinks.tsx'
 import { buildBillDetails } from '../../review-booking/billing/buildBillDetails.ts'
+import { formatRupee } from '../../../utils/formatRupee.ts'
 import { buildPaymentTicketSummary } from '../buildPaymentTicketSummary.ts'
 import type { PaymentPassengerSnapshot } from '../paymentTypes.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hook.ts'
@@ -110,19 +110,24 @@ export default function PaymentPageContent() {
 
   return (
     <form className={s.page_frame} aria-label="Payment" onSubmit={handleSubmit} noValidate>
-      <PaymentConfirmHeading total={bill.total} />
+      <h1 className={s.heading}>
+        Pay {formatRupee(bill.total)} to confirm booking
+      </h1>
       <div className={s.blocks}>
         <PaymentTicketBlock
           train={booking.train}
           travelClass={booking.travelClass}
           summary={ticketSummary}
         />
-        <PaymentOffersBillBlock
+        {/* На оплате тот же чек, что на review, но без кнопок Continue/Cancel */}
+        <OffersBillContainer
           bill={bill}
           extraBaggageAdded={checkout.extraBaggageAdded}
           promoCode={checkout.promoCode}
           onExtraBaggageToggle={handleExtraBaggageToggle}
           onPromoCodeChange={handlePromoCodeChange}
+          onCancel={() => undefined}
+          showCheckoutActions={false}
         />
         <PaymentMethodBlock onCancel={handleCancel} />
         <BookingPolicyLinks />
