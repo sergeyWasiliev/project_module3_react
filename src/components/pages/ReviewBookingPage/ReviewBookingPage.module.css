@@ -27,3 +27,14 @@
   text-align: left;
   color: var(--color-primary);
 }
+
+/* С 635 — боковые отступы как у мобилки */
+@media (max-width: 635px) {
+  .page {
+    padding: 32px 20px 128px;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+}

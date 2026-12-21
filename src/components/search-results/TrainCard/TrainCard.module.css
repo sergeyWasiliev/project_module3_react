@@ -84,3 +84,10 @@
   color: var(--color-placeholder);
   text-align: center;
 }
+
+/* Figma 271:3264 — отступы карточки на мобилке */
+@media (max-width: 400px) {
+  .card {
+    padding: 24px 8px;
+  }
+}

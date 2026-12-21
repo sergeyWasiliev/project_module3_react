@@ -186,3 +186,11 @@
     width: 100%;
   }
 }
+
+/* Figma 2227:1388 — даты в колонку с 400 */
+@media (max-width: 400px) {
+  .dates_row {
+    flex-direction: column;
+    gap: 24px;
+  }
+}

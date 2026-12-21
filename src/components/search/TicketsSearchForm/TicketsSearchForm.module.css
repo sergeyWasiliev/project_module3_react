@@ -245,18 +245,58 @@
   background-color: var(--color-accent);
 }
 
-@media (max-width: 720px) {
+/* С 635 — форма на всю ширину колонки с мобильными отступами */
+@media (max-width: 635px) {
+  .tickets_form {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+}
+
+/* Figma 2227:1388 — компактная мобильная раскладка с 400 */
+@media (max-width: 400px) {
   .trip_row {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-top: 8px;
-    padding-bottom: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 4px;
+    min-height: 34px;
+    padding: 0 8px;
+  }
+
+  .trip_type {
+    gap: 8px;
+  }
+
+  .radio_label {
+    font-size: 12px;
+  }
+
+  .radio_mark {
+    width: 18px;
+    height: 18px;
+  }
+
+  .radio_input:checked + .radio_mark {
+    box-shadow: inset 0 0 0 3px var(--color-primary);
+  }
+
+  .person_icon {
+    width: 18px;
+    height: 24px;
+  }
+
+  .counter_controls {
+    gap: 4px;
+    font-size: 12px;
+    line-height: 22px;
   }
 
   .cities_row,
   .dates_row {
     flex-direction: column;
-    gap: 16px;
+    gap: 24px;
   }
 
   .field_label,

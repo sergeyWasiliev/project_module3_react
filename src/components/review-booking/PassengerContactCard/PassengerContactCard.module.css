@@ -41,7 +41,12 @@
   width: 100%;
 }
 
-@media (max-width: 640px) {
+/* Figma 2231:1448 — поля в одну колонку с 400 */
+@media (max-width: 400px) {
+  .card {
+    padding: 32px 16px;
+  }
+
   .form {
     grid-template-columns: 1fr;
   }

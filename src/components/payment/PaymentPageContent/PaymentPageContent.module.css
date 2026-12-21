@@ -28,3 +28,9 @@
   gap: 32px;
   width: 100%;
 }
+
+@media (max-width: 635px) {
+  .page_frame {
+    max-width: 100%;
+  }
+}

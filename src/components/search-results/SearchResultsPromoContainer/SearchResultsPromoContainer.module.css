@@ -23,3 +23,13 @@
   line-height: normal;
   color: rgba(1, 4, 0, 0.5);
 }
+
+@media (max-width: 635px) {
+  .container {
+    max-width: 100%;
+  }
+
+  .disclaimer {
+    max-width: 100%;
+  }
+}

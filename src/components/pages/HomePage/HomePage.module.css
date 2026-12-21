@@ -16,7 +16,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 60px;
   box-sizing: border-box;
   width: 100%;
   max-width: 1440px;
@@ -24,12 +23,21 @@
   text-align: center;
 }
 
+.frame_text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 864px;
+}
+
 .hero_text {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 864px;
 }
 
 .title {
@@ -55,10 +63,42 @@
   .hero {
     padding-top: 64px;
     padding-bottom: 64px;
-    gap: 48px;
   }
 
   .title {
     white-space: normal;
+  }
+}
+
+/* С 635 — боковые отступы как у мобилки (2227:1384) */
+@media (max-width: 635px) {
+  .hero {
+    padding: 32px 0 128px;
+  }
+
+  .frame_text {
+    gap: 60px;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 20px;
+  }
+}
+
+/* С 360 — типографика Homepage-360 */
+@media (max-width: 360px) {
+  .hero_text {
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  .subtitle {
+    font-size: 22px;
+    line-height: normal;
   }
 }

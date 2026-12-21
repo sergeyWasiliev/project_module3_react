@@ -56,3 +56,23 @@
   width: 100%;
   max-width: 640px;
 }
+
+/* С 635 — боковые отступы как у мобилки (Trains List-360) */
+@media (max-width: 635px) {
+  .page {
+    padding: 32px 20px 128px;
+  }
+
+  .search_section,
+  .trains_section,
+  .policies {
+    max-width: 100%;
+  }
+}
+
+/* С 400 — плотность секций как в макете 271:3264 */
+@media (max-width: 400px) {
+  .search_section {
+    gap: 32px;
+  }
+}

@@ -46,7 +46,7 @@ export default function ReviewBookingPage() {
   }
 
   return (
-    <main className={s.page}>
+    <main className={s.page} data-node-id="2231-1448">
       <div className={s.content}>
         <h1 className={s.title}>Review your booking</h1>
         {draftReady ? (

@@ -23,3 +23,15 @@
   height: 24px;
   object-fit: contain;
 }
+
+/* Figma 2232:2057 — меньше логотипы, чтобы «Credit Card» влезало в одну строку */
+@media (max-width: 360px) {
+  .brands {
+    gap: 6px;
+  }
+
+  .visa,
+  .mastercard {
+    height: 16px;
+  }
+}

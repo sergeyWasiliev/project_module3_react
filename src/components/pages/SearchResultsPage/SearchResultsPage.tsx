@@ -75,7 +75,7 @@ export default function SearchResultsPage() {
   ])
 
   return (
-    <main className={s.page}>
+    <main className={s.page} data-node-id="271-3264">
       <section className={s.search_section}>
         <h1 className={s.title}>Search Results</h1>
         <TicketsSearchForm page="all_pages" />

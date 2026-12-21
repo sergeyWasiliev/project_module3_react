@@ -1,6 +1,7 @@
 /* Размер логотипа. */
 .logo {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 15px;
     height: 51px;
@@ -20,4 +21,15 @@
     font-weight: 400;
     line-height: 1;
     color: inherit;
+}
+
+/* Figma 2227:1389 — с 400px только иконка логотипа */
+@media (max-width: 400px) {
+    .logo {
+        gap: 0;
+    }
+
+    .title {
+        display: none;
+    }
 }

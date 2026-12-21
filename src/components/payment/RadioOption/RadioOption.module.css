@@ -120,3 +120,19 @@
 .radio_btn_row .body {
   padding-bottom: 16px;
 }
+
+@media (max-width: 360px) {
+  .control_row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .control_label {
+    white-space: nowrap;
+  }
+
+  .trailing {
+    width: auto;
+    max-width: 72px;
+  }
+}

@@ -38,7 +38,7 @@
   text-decoration: underline;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 401px) {
   .carousel {
     overflow-x: visible;
   }
@@ -46,5 +46,12 @@
   .grid {
     width: 100%;
     max-width: 640px;
+  }
+}
+
+/* Figma 2231:1448 — карусель еды на мобилке */
+@media (max-width: 400px) {
+  .container {
+    max-width: 100%;
   }
 }

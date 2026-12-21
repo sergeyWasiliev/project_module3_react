@@ -6,7 +6,7 @@ import s from './PaymentPage.module.css'
 
 export default function PaymentPage() {
   return (
-    <main className={s.page}>
+    <main className={s.page} data-node-id="2232-2053">
       <PaymentPageContent />
     </main>
   )

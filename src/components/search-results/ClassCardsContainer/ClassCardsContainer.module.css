@@ -13,3 +13,15 @@
   width: 160px;
   min-height: 92px;
 }
+
+/* Figma 271:3264 — классы столбиком с 400 */
+@media (max-width: 400px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+}
