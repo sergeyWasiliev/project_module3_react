@@ -44,6 +44,7 @@ function resolveTicketEmail(
   return email && email.trim().length > 0 ? email.trim() : undefined
 }
 
+// Блок Traveller details на payment и success
 export function buildPaymentTicketSummary(
   checkout: PaymentCheckoutSnapshot,
   passengers: PaymentPassengerSnapshot[],

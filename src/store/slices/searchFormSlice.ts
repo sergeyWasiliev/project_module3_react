@@ -27,12 +27,15 @@ const searchFormSlice = createSlice({
     name: 'search',
     initialState,
     reducers: {
+        // Код станции отправления
         setFrom(state, action: PayloadAction<string>) {
             state.from = action.payload;
         },
+        // Код станции прибытия
         setTo(state, action: PayloadAction<string>) {
             state.to = action.payload;
         },
+        // Число пассажиров в форме (1–9)
         setPassengers(state, action: PayloadAction<number>) {
             state.passengers = action.payload;
         },
@@ -43,9 +46,11 @@ const searchFormSlice = createSlice({
                 state.returnDate = null;
             }
         },
+        // Дата туда после Apply в календаре
         setDepartureDate(state, action: PayloadAction<string>) {
             state.departureDate = action.payload;
         },
+        // Дата обратно или null для one way
         setReturnDate(state, action: PayloadAction<string | null>) {
             state.returnDate = action.payload;
         }

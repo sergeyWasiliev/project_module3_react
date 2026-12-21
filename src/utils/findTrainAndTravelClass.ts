@@ -9,6 +9,7 @@ export type TrainBookingSelection = {
 }
 
 // trainId из URL приходит строкой, из Redux — числом, поэтому принимаем оба вида
+// Данные для review/payment по id поезда и коду класса
 export function findTrainAndTravelClass(
   trains: Train[],
   trainId: number | string | undefined,

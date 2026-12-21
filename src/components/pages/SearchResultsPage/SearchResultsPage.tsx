@@ -29,10 +29,13 @@ export default function SearchResultsPage() {
   const trainsQuery = useQuery({
     queryKey: ['trains'],
     queryFn: getTrains,
+    // Большой JSON — не перекачиваем в сессии
     staleTime: Infinity,
   })
 
+  // Query (справочники) + форма → выдача в Redux для карточек
   useEffect(() => {
+    // Прямой заход на URL без даты в store
     if (!departureDate) {
       return
     }

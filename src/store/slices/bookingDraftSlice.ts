@@ -44,6 +44,7 @@ function resizePassengers(
   return next
 }
 
+// Тот же поезд и класс, что уже в черновике
 function isSameBookingSelection(
   state: BookingDraftState,
   trainId: number,
@@ -109,12 +110,15 @@ const bookingDraftSlice = createSlice({
         state.addedMealIds = [...state.addedMealIds, id]
       }
     },
+    // Чекбокс дополнительного багажа
     setExtraBaggageAdded(state, action: PayloadAction<boolean>) {
       state.extraBaggageAdded = action.payload
     },
+    // Введённый или выбранный промокод
     setPromoCode(state, action: PayloadAction<string>) {
       state.promoCode = action.payload
     },
+    // true после Book Now — открывается /payment
     setPaymentAllowed(state, action: PayloadAction<boolean>) {
       state.paymentAllowed = action.payload
     },

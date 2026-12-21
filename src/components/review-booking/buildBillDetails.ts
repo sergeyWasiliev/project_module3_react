@@ -30,6 +30,7 @@ export interface BuildBillDetailsInput {
   promoCode: string
 }
 
+// Строки чека и итог к оплате
 export function buildBillDetails({
   baseFare,
   addedMealIds,

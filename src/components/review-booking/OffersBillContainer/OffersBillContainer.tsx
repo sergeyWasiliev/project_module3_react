@@ -31,6 +31,7 @@ export default function OffersBillContainer({
 }: OffersBillContainerProps) {
   const activePromo = findPromoByCode(promoCode)
 
+  // Подставить код из блока Offers
   const applyOffer = useCallback(
     (code: string) => {
       onPromoCodeChange(code)

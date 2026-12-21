@@ -64,6 +64,7 @@ export default function ReviewBookingForm({
     ],
   )
 
+  // Разрешаем payment и переходим на оплату
   const handleSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault()

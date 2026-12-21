@@ -1,6 +1,7 @@
 /**
  * Поиск поездов по станциям и дате, сборка карточек для /search-results.
  * Классы и цены в API нет — задаём сами, одинаково на всех шагах брони.
+ * По сути stationRoutes.ts и searchTrains.ts это имитация работы бэкенда
  */
 import { addDays, format } from 'date-fns'
 import type { Station } from '../types/stationsTypes.ts'
@@ -38,6 +39,7 @@ function createSeededRandom(seed: number): () => number {
   }
 }
 
+// Сид для псевдослучайных цен по номеру поезда
 function hashTrainNumber(trainNumber: string): number {
   let hash = 0
   for (const char of trainNumber) {
@@ -46,6 +48,7 @@ function hashTrainNumber(trainNumber: string): number {
   return Math.abs(hash) || 1
 }
 
+// «14:30» → минуты от полуночи
 function parseClock(value: string | null): number | undefined {
   if (!value) {
     return undefined
@@ -57,6 +60,7 @@ function parseClock(value: string | null): number | undefined {
   return hours * 60 + minutes
 }
 
+// Время для карточки: «11:25 PM»
 function formatClock(value: string | null): string {
   const minutes = parseClock(value)
   if (minutes === undefined) {
@@ -66,6 +70,7 @@ function formatClock(value: string | null): string {
   return format(date, 'h:mm a')
 }
 
+// Подпись «Runs on» на карточке
 function formatRunsOn(runningDays: TrainApiRunningDays): string {
   const labels = DAY_KEYS.flatMap((key, index) =>
     runningDays[key] ? [DAY_LABELS[index]] : [],
@@ -73,6 +78,7 @@ function formatRunsOn(runningDays: TrainApiRunningDays): string {
   return labels.length === 7 ? 'Everyday' : labels.join(', ')
 }
 
+// «8 hours» или «8 hours 15 min»
 function formatDuration(totalMinutes: number): string {
   const hours = Math.floor(totalMinutes / 60)
   const minutes = totalMinutes % 60
@@ -82,6 +88,7 @@ function formatDuration(totalMinutes: number): string {
   return `${hours} hours ${minutes} min`
 }
 
+// Позиция станции на маршруте поезда
 function findStopIndex(
   route: TrainApiStationStop[],
   stationCode: string,
@@ -89,6 +96,7 @@ function findStopIndex(
   return route.findIndex((stop) => stop.stationCode === stationCode)
 }
 
+// В отправлении приоритет departureTime, иначе arrival
 function stopClock(stop: TrainApiStationStop): string | null {
   return stop.departureTime ?? stop.arrivalTime
 }
@@ -124,6 +132,7 @@ function resolveStopMoment(
   return undefined
 }
 
+// Имя станции из справочника или из маршрута поезда
 function stationLabel(
   stationsByCode: Map<string, string>,
   stop: TrainApiStationStop,
@@ -158,6 +167,7 @@ function buildRandomClasses(
   })
 }
 
+// Одна карточка Train для участка from → to на выбранную дату
 function buildTrainCard(
   train: TrainApiRecord,
   fromIndex: number,
@@ -220,6 +230,7 @@ function buildTrainCard(
   }
 }
 
+// Список поездов на маршрут и дату (до MAX_SEARCH_RESULTS)
 export function searchTrains({
   trains,
   stations,

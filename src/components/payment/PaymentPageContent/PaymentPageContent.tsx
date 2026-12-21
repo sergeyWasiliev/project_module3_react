@@ -77,6 +77,7 @@ export default function PaymentPageContent() {
     navigate(`/review-booking/${trainId}/${classCode}`)
   }, [navigate, trainId, classCode])
 
+  // Демо-оплата: сразу на success
   const handleSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault()
@@ -89,6 +90,7 @@ export default function PaymentPageContent() {
     return <Navigate to="/" replace />
   }
 
+  // На payment только после Book Now на review
   if (!bookingDraft.paymentAllowed) {
     return (
       <Navigate to={`/review-booking/${trainId}/${classCode}`} replace />

@@ -8,6 +8,7 @@ function hasNumericTrainNumber(train: TrainApiRecord): boolean {
   return /^\d+$/.test(train.trainNumber)
 }
 
+// Расписание с GitHub, для React Query queryKey ['trains']
 export const getTrains = async (): Promise<TrainApiRecord[]> => {
   const res = await fetch(
     'https://raw.githubusercontent.com/prasenjit-27/Indian-Railway-Data/main/trains.json',

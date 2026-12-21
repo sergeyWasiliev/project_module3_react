@@ -55,6 +55,7 @@ export default function SuccessPageContent() {
     return <Navigate to="/" replace />
   }
 
+  // Success только после шага payment
   if (!bookingDraft.paymentAllowed) {
     return (
       <Navigate to={`/review-booking/${trainId}/${classCode}`} replace />

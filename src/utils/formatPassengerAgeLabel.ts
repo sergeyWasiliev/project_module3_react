@@ -1,7 +1,8 @@
 /**
  * Считает возраст по дате рождения и возвращает подпись вида «24 Yrs».
- * Если даты нет или она неверная — undefined, и возраст на payment не показываем.
+ * Если даты нет или она неверная — undefined, возраст на payment не показываем.
  */
+// Подпись возраста на payment/success
 export function formatPassengerAgeLabel(dateOfBirth: string): string | undefined {
   if (!dateOfBirth) {
     return undefined

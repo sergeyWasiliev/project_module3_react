@@ -62,6 +62,7 @@ export default function DateRangePicker({
     return () => document.removeEventListener('mousedown', handlePointerDown)
   }, [open])
 
+  // Подставляем в черновик уже сохранённые даты из store
   const openPicker = () => {
     if (isRoundTrip) {
       const from = departureDate ? parseTicketDate(departureDate) : undefined
@@ -73,11 +74,13 @@ export default function DateRangePicker({
     setOpen(true)
   }
 
+  // Сброс выбора в открытом календаре, store не трогаем
   const handleReset = () => {
     setDraftRange(undefined)
     setDraftSingle(undefined)
   }
 
+  // Записываем даты в store и закрываем попап
   const handleApply = () => {
     if (!canApply) return
     if (isRoundTrip) {

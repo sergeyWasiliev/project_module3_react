@@ -1,6 +1,8 @@
 /**
  * Связи станций по расписанию поездов.
- * Нужны форме поиска: в списке станции, до которых ходит минимум три поезда.
+ * Нужны форме поиска: в списке станции, до которых ходит минимум
+ * MIN_TRAINS_TO_STATION поездов.
+ * По сути stationRoutes.ts и searchTrains.ts это имитация работы бэкенда
  */
 import type { Station } from '../types/stationsTypes.ts'
 import type { TrainApiRecord, TrainApiRunningDays } from '../types/trainsApiTypes.ts'
@@ -9,14 +11,17 @@ type Weekday = keyof TrainApiRunningDays
 
 const MIN_TRAINS_TO_STATION = 3
 
+// Без даты в форме — не отсекаем по runningDays
 function trainRunsOn(train: TrainApiRecord, weekday?: Weekday): boolean {
   return weekday ? train.runningDays[weekday] : true
 }
 
+// +1 поезд для станции в общей карте счётчиков
 function addTrainCount(counts: Map<string, number>, code: string) {
   counts.set(code, (counts.get(code) ?? 0) + 1)
 }
 
+// Оставляем коды, куда ходит не меньше MIN_TRAINS_TO_STATION поездов
 function codesWithMinTrains(counts: Map<string, number>): Set<string> {
   const codes = new Set<string>()
   for (const [code, count] of counts) {
@@ -27,6 +32,7 @@ function codesWithMinTrains(counts: Map<string, number>): Set<string> {
   return codes
 }
 
+// Станции сети: встречаются на маршрутах достаточно часто
 export function collectRouteStationCodes(trains: TrainApiRecord[]): Set<string> {
   const counts = new Map<string, number>()
   for (const train of trains) {
@@ -42,6 +48,7 @@ export function collectRouteStationCodes(trains: TrainApiRecord[]): Set<string> 
   return codesWithMinTrains(counts)
 }
 
+// Коды станций «куда» после fromCode по ходу состава
 export function collectReachableCodes(
   trains: TrainApiRecord[],
   fromCode: string,
@@ -71,6 +78,7 @@ export function collectReachableCodes(
   return codesWithMinTrains(counts)
 }
 
+// Коды станций «откуда» до toCode по ходу состава
 export function collectOriginCodes(
   trains: TrainApiRecord[],
   toCode: string,
@@ -100,6 +108,7 @@ export function collectOriginCodes(
   return codesWithMinTrains(counts)
 }
 
+// Имена и коды для селекта по набору кодов
 export function filterStationsByCodes(
   stations: Station[],
   codes: Set<string>,

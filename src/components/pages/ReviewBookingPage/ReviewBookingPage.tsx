@@ -17,6 +17,7 @@ export default function ReviewBookingPage() {
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
   const booking = findTrainAndTravelClass(trains, train_id, class_code)
 
+  // Форму показываем после ensureBookingDraft в layout effect
   const draftReady =
     booking !== undefined &&
     bookingDraft.trainId === booking.train.id &&

@@ -29,6 +29,7 @@ interface Props {
 
 const DAY_KEYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'] as const
 
+// Дата из store → MON/TUE/… как в trains.json (runningDays)
 function weekdayFromDate(departureDate: string | null): keyof TrainApiRunningDays | undefined {
     if (!departureDate) {
         return undefined
@@ -68,6 +69,7 @@ export default function TicketsSearchForm({ page }: Props) {
         staleTime: Infinity,
     })
 
+    // Базовый список станций для селектов
     const routeStations = useMemo(() => {
         if (!stations || !trains) {
             return undefined
@@ -75,6 +77,7 @@ export default function TicketsSearchForm({ page }: Props) {
         return filterStationsByCodes(stations, collectRouteStationCodes(trains))
     }, [stations, trains])
 
+    // «Откуда»: с учётом выбранного «Куда» и дня недели
     const fromStations = useMemo(() => {
         if (!routeStations || !trains) {
             return undefined
@@ -89,6 +92,7 @@ export default function TicketsSearchForm({ page }: Props) {
         return filterStationsByCodes(routeStations, originCodes)
     }, [from, routeStations, to, trains, weekday])
 
+    // «Куда»: с учётом выбранного «Откуда» и дня недели
     const toStations = useMemo(() => {
         if (!routeStations || !trains) {
             return undefined
@@ -104,6 +108,7 @@ export default function TicketsSearchForm({ page }: Props) {
     }, [from, routeStations, to, trains, weekday])
 
     useEffect(() => {
+        // Отладка полей формы в консоли
         console.log('searchFrom', { isRoundTrip, passengers, from, to })
     }, [isRoundTrip, passengers, from, to])
 

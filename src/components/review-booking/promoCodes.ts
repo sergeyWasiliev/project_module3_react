@@ -30,6 +30,7 @@ export function normalizePromoCode(input: string): string {
   return input.trim().toUpperCase()
 }
 
+// Совпадение с BOOKNOW / FIRSTTIME после normalize
 export function findPromoByCode(input: string): PromoOffer | undefined {
   const normalized = normalizePromoCode(input)
   if (!normalized) {
