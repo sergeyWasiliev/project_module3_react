@@ -24,7 +24,9 @@ export interface BillDetails {
 }
 
 export interface BuildBillDetailsInput {
+  // Цена одного места в выбранном классе
   baseFare: number
+  passengerCount: number
   addedMealIds: readonly string[]
   extraBaggageAdded: boolean
   promoCode: string
@@ -33,16 +35,24 @@ export interface BuildBillDetailsInput {
 // Строки чека и итог к оплате
 export function buildBillDetails({
   baseFare,
+  passengerCount,
   addedMealIds,
   extraBaggageAdded,
   promoCode,
 }: BuildBillDetailsInput): BillDetails {
+  const safePassengerCount = Math.max(1, passengerCount)
+  const ticketFare = baseFare * safePassengerCount
+  const baseFareLabel =
+    safePassengerCount > 1
+      ? `Base Ticket Fare (×${safePassengerCount})`
+      : 'Base Ticket Fare'
+
   const lines: BillLine[] = [
-    { label: 'Base Ticket Fare', amount: formatRupee(baseFare) },
+    { label: baseFareLabel, amount: formatRupee(ticketFare) },
   ]
 
-  // CGST/SGST — только от базового билета
-  let subtotal = baseFare
+  // CGST/SGST — только от суммы билетов (все пассажиры)
+  let subtotal = ticketFare
 
   for (const item of MEAL_ADD_ON_ITEMS) {
     if (!addedMealIds.includes(item.id)) {
@@ -57,7 +67,7 @@ export function buildBillDetails({
     subtotal += EXTRA_BAGGAGE_PRICE
   }
 
-  const gstAmount = baseFare * CGST_SGST_RATE
+  const gstAmount = ticketFare * CGST_SGST_RATE
   lines.push({ label: 'CGST & SGST', amount: formatRupee(gstAmount) })
 
   const promo = findPromoByCode(promoCode)

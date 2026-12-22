@@ -32,6 +32,7 @@ export default function ReviewBookingForm({
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
+  const passengerCount = useAppSelector((state) => state.searchForm.passengers)
 
   const toggleMeal = useCallback(
     (id: string) => {
@@ -52,12 +53,14 @@ export default function ReviewBookingForm({
     () =>
       buildBillDetails({
         baseFare: travelClass.price,
+        passengerCount,
         addedMealIds: bookingDraft.addedMealIds,
         extraBaggageAdded: bookingDraft.extraBaggageAdded,
         promoCode: bookingDraft.promoCode,
       }),
     [
       travelClass.price,
+      passengerCount,
       bookingDraft.addedMealIds,
       bookingDraft.extraBaggageAdded,
       bookingDraft.promoCode,

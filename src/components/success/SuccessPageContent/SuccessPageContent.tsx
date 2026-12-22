@@ -17,6 +17,7 @@ import s from './SuccessPageContent.module.css'
 export default function SuccessPageContent() {
   const trains = useAppSelector((state) => state.trainsSearchResults.trains)
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
+  const passengerCount = useAppSelector((state) => state.searchForm.passengers)
   const { trainId, classCode } = bookingDraft
 
   const booking = useMemo(() => {
@@ -45,11 +46,12 @@ export default function SuccessPageContent() {
     }
     return buildBillDetails({
       baseFare: booking.travelClass.price,
+      passengerCount,
       addedMealIds: checkout.addedMealIds,
       extraBaggageAdded: checkout.extraBaggageAdded,
       promoCode: checkout.promoCode,
     })
-  }, [booking, checkout])
+  }, [booking, checkout, passengerCount])
 
   if (trainId === null || classCode === null || !booking || !bill) {
     return <Navigate to="/" replace />

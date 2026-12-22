@@ -9,8 +9,8 @@ lerna-debug.log*
 
 node_modules
 dist
-docs
 dist-ssr
+docs
 *.local
 .cursor
 

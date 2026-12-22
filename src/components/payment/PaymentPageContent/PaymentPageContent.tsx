@@ -24,6 +24,7 @@ export default function PaymentPageContent() {
   const dispatch = useAppDispatch()
   const trains = useAppSelector((state) => state.trainsSearchResults.trains)
   const bookingDraft = useAppSelector((state) => state.bookingDraft)
+  const passengerCount = useAppSelector((state) => state.searchForm.passengers)
 
   const { trainId, classCode } = bookingDraft
 
@@ -53,11 +54,12 @@ export default function PaymentPageContent() {
     }
     return buildBillDetails({
       baseFare: booking.travelClass.price,
+      passengerCount,
       addedMealIds: checkout.addedMealIds,
       extraBaggageAdded: checkout.extraBaggageAdded,
       promoCode: checkout.promoCode,
     })
-  }, [booking, checkout])
+  }, [booking, checkout, passengerCount])
 
   const handleExtraBaggageToggle = useCallback(() => {
     dispatch(setExtraBaggageAdded(!bookingDraft.extraBaggageAdded))
