@@ -1,125 +1,102 @@
 # Бронирование ж/д билетов (Module 3)
 
-Учебный проект: форма поиска → список поездов → review → оплата → success.
+поиск билета → список поездов → review → оплата → success. **без бэкенда**
 
-**Запуск:** `npm install` → `npm run dev`  
-**Сборка:** `npm run build`
+**Макет:** [Figma — Module 3 React Train Ticket](https://www.figma.com/design/dYoRBMtssFlGNjrBtTAruo/Module-3-React-Train-Ticket--Share-?node-id=2182-1991)
+
+---
 
 ## Стек
 
-- **React 19** + **TypeScript**, сборка **Vite**
-- **React Router** — страницы по URL
-- **Redux Toolkit** — то, что пользователь набрал и выбрал по ходу брони (форма поиска, результаты, черновик)
-- **TanStack React Query** — один раз тянем с сервера большие JSON (станции и поезда) и держим в кэше
-- **date-fns**, **react-day-picker** — даты в форме поиска
-- Стили — **CSS Modules**
+| Технология | Роль в проекте |
+|------------|----------------|
+| React 19, TypeScript | UI и типизация |
+| Vite | dev и production-сборка |
+| React Router | маршрутизация |
+| Redux Toolkit | форма поиска, результаты поиска, черновик бронирования |
+| TanStack React Query | загрузка и кэш больших JSON (станции, поезда) |
+| date-fns, react-day-picker | даты в форме поиска |
+| CSS Modules | стили компонентов |
 
-Точка входа: `src/main.tsx` (Provider, QueryClientProvider, BrowserRouter). Маршруты: `src/App.tsx`.
+## Запуск и проверка
 
-## Страницы (маршруты)
+```bash
+npm install
+npm run dev
+```
 
-| URL | Папка | Что на экране |
-|-----|--------|----------------|
-| `/` | `components/pages/HomePage` | Форма поиска |
-| `/search-results` | `SearchResultsPage` | Та же форма + карточки поездов |
-| `/review-booking/:train_id/:class_code` | `ReviewBookingPage` | Пассажиры, еда, чек, Book Now |
-| `/payment` | `PaymentPage` | Билет, чек, способ оплаты |
-| `/success` | `SuccessPage` | Подтверждение и билет |
-| `*` | `NotFoundPage` | 404 |
+Адрес dev-сервера обычно `http://localhost:5173`.
 
-Страницы в `pages/*` — оболочки. Вся вёрстка и логика — в `HomePage` → `TicketsSearchForm`, `ReviewBookingPage` → `ReviewBookingForm`, `PaymentPage` → `PaymentPageContent` и т.д.
+```bash
+npm run build    # tsc + vite build
+npm run lint     # ESLint
+npm run preview  # локальный просмотр dist/
+```
 
-Общий layout: `components/layout` (Header, Footer). Footer не на главной и не на 404.
+Первый раз форма может грузиться долго: скачиваются большие JSON. React Query кладёт их в кэш, чтобы второй раз не качать.
 
-## Данные с API (не наш бэкенд)
+---
 
-Файлы с GitHub (Indian Railway Data):
+## Откуда данные
 
-- `src/api/stationsAPI.ts` — `stations.json`
-- `src/api/trainsAPI.ts` — `trains.json`
+Тянем только с GitHub, репозиторий [Indian-Railway-Data](https://github.com/prasenjit-27/Indian-Railway-Data). Запросы в `src/api/`:
 
-В поездах оставляем только записи, у которых **номер полностью из цифр** (без `-Slip` и т.п.). В селектах станций показываем **имя**, в store пишем **код** (NDLS, LJN).
+| Ссылка | Файл в коде | Что внутри |
+|--------|-------------|------------|
+| [stations.json](https://raw.githubusercontent.com/prasenjit-27/Indian-Railway-Data/main/stations.json) | `stationsAPI.ts` | Список станций: код (NDLS и т.д.), название, штат. Для селектов Departure / Arrival. |
+| [trains.json](https://raw.githubusercontent.com/prasenjit-27/Indian-Railway-Data/main/trains.json) | `trainsAPI.ts` | Расписание поездов: номер, станции по маршруту, время. Записи с номером не из цифр (типа `11039-Slip`) отбрасываем. |
 
-В самом JSON **нет классов, цен и свободных мест** — их делаем в `src/utils/searchTrains.ts` (фиксированно от номера поезда и времени в пути, чтобы на review и payment цифры совпадали).
+**В этих JSON нет** цен, классов 3A/2A/1A, свободных мест, еды, промокодов.
 
-Фильтр станций в форме: в списке только те, куда ходит **не меньше трёх поездов** — `src/utils/stationRoutes.ts`.
+Чтобы сайт всё равно работал как в макете, на фронте дописана логика, которую по сути должен выполнять бэкенд:
 
-## React Query
+- `searchTrains.ts` — по станциям и дате отфильтровать поезда, собрать карточку (классы, цены, Avl/WL).
+- `stationRoutes.ts` — в списке станций оставить только те, куда ходит хотя бы 3 поезда (есть переменная можно менять).
 
-Используется в `TicketsSearchForm` и `SearchResultsPage`:
+---
 
-- ключ `['stations']` — список станций;
-- ключ `['trains']` — расписание; `staleTime: Infinity`, чтобы не качать ~97 МБ заново.
+## Реализованный функционал
 
-В Redux **целиком** stations/trains не кладём — только то, что нужно для UI после фильтра (результаты поиска в слайсе `trainsSearchResults`).
+### Маршруты
 
-## Redux (три слайса)
+| URL | Назначение |
+|-----|------------|
+| `/` | Форма поиска |
+| `/search-results` | Параметры поиска + список поездов |
+| `/review-booking/:train_id/:class_code` | Пассажиры, meal add-ons, offers, чек |
+| `/payment` | Сводка билета, чек, способ оплаты |
+| `/success` | Подтверждение и итоговый билет |
+| `*` | 404 |
 
-`src/store/store.ts`:
+Layout: `Header` / `Footer`; footer скрыт на главной и на 404.
 
-1. **`searchForm`** (`searchFormSlice`) — from/to (коды), даты строками, число пассажиров, one way / round trip. Живёт, пока открыта вкладка; после F5 пусто.
+### Сквозной сценарий
 
-2. **`trainsSearchResults`** (`searchResultsSlice`) — поезда для текущего поиска, loading/error. Пишет `SearchResultsPage` через `searchTrains(...)`.
+1. Главная — выбираем станции отправления - прибытия, даты (обязателен **Apply** в календаре), количество пассажиров → **Ticket, Please!**
+2. Результаты — клик по блоку класса места→ переход на review с `train_id` и `class_code` в URL
+3. Review — динамическое число анкет пассажиров, еда, промокоды/багаж, пересчёт **Bill details** → **Book Now**
+4. Payment — тот же чек, выбор метода оплаты (только UI без логики) → переход на success
 
-3. **`bookingDraft`** (`bookingDraftSlice`) — выбранный поезд и класс, массив пассажиров, id блюд, багаж, промокод, флаг `paymentAllowed` (после Book Now на review).
+### Redux и страницы
 
-Хуки: `src/store/hook.ts` — `useAppSelector` / `useAppDispatch`.
+- `searchForm` — что ввели в поиске (после F5 пропадает).
+- `trainsSearchResults` — поезда, которые показали на `/search-results`.
+- `bookingDraft` — выбранный поезд/класс, пассажиры, еда, багаж, промокод, можно ли идти на payment.
 
-## Локальный state (useState в компонентах)
+Review берёт поезд из **URL** (хотя информация о поезде и классе уже есть в Redux оставил считывание из URL для примера)
+и из списка результатов. Payment и success — из **черновика** (`findTrainAndTravelClass`).
 
-Не всё тащим в Redux:
+### Структура `src`
 
-- **Способ оплаты** (карта / PayPal / Bitcoin) — `PaymentMethodBlock`, только на экране оплаты.
-- **Календарь** — выбранные даты до кнопки Apply в `DateRangePicker`.
-- **Ошибка даты** в форме поиска — `TicketsSearchForm`.
-- Промо-поле в чеке управляется из Redux, но UI чека локально держит ввод до Apply.
+| Папка | Содержание                                           |
+|-------|------------------------------------------------------|
+| `components/search/` | форма, календарь                                     |
+| `components/search-results/` | карточки поездов                                     |
+| `components/review-booking/` | review, еда, расчёт чека                             |
+| `components/payment/`, `components/success/` | оплата, финальный экран                              |
+| `components/shared/` | переиспользуемые блоки (FormInput, checkout actions) |
+| `store/slices/` | слайсы Redux                                         |
+| `utils/` | поиск, форматирование, хелперы                       |
+| `types/` | типы данных (поезд, класс, пассажир)                 |
 
-## Как идёт пользователь по шагам
-
-1. Home: заполняет форму → submit → `/search-results`.
-2. Results: клик по классу → `ensureBookingDraft` в Redux → `/review-booking/номер/3A` (например).
-3. Review: поезд и класс из **URL**; анкеты и допы — из **bookingDraft**. Submit → `paymentAllowed = true` → `/payment`.
-4. Payment: поезд снова ищем по `trainId` + `classCode` из черновика в списке результатов. Book Now → `/success`.
-
-Review опирается на адресную строку; payment и success — на черновик.
-
-## Защиты (редиректы)
-
-- **`SearchFlowLayout`** — без заполненного поиска (from, to, дата туда) нельзя на results/review/payment/success → на `/`. Проверка: `hasSearchSession.ts`.
-- **`/payment` и `/success`** — если `paymentAllowed === false`, уводим обратно на review.
-- **Review** — битый train/class в URL → `/`.
-- В **App** при смене страницы `scrollTo(0, 0)`.
-
-## Валидация полей
-
-- Станции: `required` на `<select>`.
-- Даты: в hidden-полях; в `handleSubmit` формы проверяем вручную (нужен Apply в календаре).
-- Review: обязательно **Full Name** (`required` на инпуте).
-- Поля карты на payment — для вида, на success не проверяем.
-
-## Расчёт чека
-
-`src/components/review-booking/buildBillDetails.ts`:
-
-- база — цена выбранного класса;
-- плюс блюда из `mealAddOnItems.ts` по `addedMealIds`;
-- плюс багаж (+500), если включён;
-- промокоды — `promoCodes.ts` (BOOKNOW, FIRSTTIME);
-- CGST/SGST 5% **только от базового билета**, не от еды/багажа.
-
-Тот же расчёт на review (`ReviewBookingForm`) и payment (`PaymentPageContent`). Блок UI — `OffersBillContainer`.
-
-Текст билета на payment/success: `buildPaymentTicketSummary.ts` (имена, возраст, еда, email).
-
-## Структура `src` (коротко)
-
-- `api/` — fetch JSON
-- `store/slices/` — Redux
-- `utils/` — поиск поездов, станции, формат денег
-- `components/search/` — форма и календарь
-- `components/search-results/` — карточки поездов
-- `components/review-booking/` — review, чек, еда
-- `components/payment/` — оплата
-- `components/success/` — финальный экран
-
-Старые моки в `store/data/` лежат, в рантайме не подключаются.
+---
