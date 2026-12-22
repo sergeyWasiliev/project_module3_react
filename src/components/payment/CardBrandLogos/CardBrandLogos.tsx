@@ -1,5 +1,5 @@
 /**
- * Visa и Mastercard справа у способа «Credit Card».
+ * Visa и Mastercard  Логотип».
  */
 import visaLogo from '../../../media/payment-visa.svg'
 import mastercardLogo from '../../../media/payment-mastercard.svg'

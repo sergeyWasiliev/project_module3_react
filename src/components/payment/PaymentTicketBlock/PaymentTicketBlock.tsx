@@ -1,5 +1,5 @@
 /**
- * Билет на оплате: посадка, пассажиры, email.
+ * Билет к оплате: посадка, пассажиры, email.
  */
 import BoardingDetailsCard from '../../review-booking/BoardingDetailsCard/BoardingDetailsCard.tsx'
 import PaymentTravellerDetails from '../PaymentTravellerDetails/PaymentTravellerDetails.tsx'

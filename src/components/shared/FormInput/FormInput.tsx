@@ -1,5 +1,5 @@
 /**
- * Подпись и поле ввода.
+ * Переиспользуемый input
  */
 import type { InputHTMLAttributes } from 'react'
 import s from './FormInput.module.css'

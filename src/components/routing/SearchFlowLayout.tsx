@@ -1,5 +1,6 @@
 /**
- * Страницы после Home: без заполненного поиска — на главную.
+ * hasSearchSession проверяет выбраны ли города и даты,
+ * если есть незаполненные navigate — на главную.
  */
 import { Navigate, Outlet } from 'react-router-dom'
 import { useAppSelector } from '../../store/hook.ts'

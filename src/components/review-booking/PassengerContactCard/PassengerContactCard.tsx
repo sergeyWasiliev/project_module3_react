@@ -1,5 +1,5 @@
 /**
- * Анкета одного пассажира на review.
+ * Данные одного пассажира на review.
  */
 import { type ChangeEvent } from 'react'
 import FormInput from '../../shared/FormInput/FormInput.tsx'

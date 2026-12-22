@@ -1,5 +1,6 @@
 /**
- * Одно блюдо в блоке meal add-ons.
+ * Карточка одного блюда на review-booking: фото, название, цена, кнопка Add to Ticket / Remove.
+ * Список выбранных блюд не ведёт —  по клику вызывается onToggle, по isAdded только меняется вид кнопки.
  */
 import s from './MealAddOnCard.module.css'
 import type { MealAddOnItem } from '../MealAddOnsContainer/mealAddOnItems.ts'

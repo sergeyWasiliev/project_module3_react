@@ -1,5 +1,6 @@
 /**
- * Поезд и класс по номеру и коду класса в списке результатов.
+ * Находит поезд и класс в списке с /search-results (trainsSearchResults в Redux).
+ * Используется на review-booking, payment и success.
  */
 import type { Train, TrainClass } from '../types/trainsTypes.ts'
 
@@ -8,8 +9,7 @@ export type TrainBookingSelection = {
   travelClass: TrainClass
 }
 
-// trainId из URL приходит строкой, из Redux — числом, поэтому принимаем оба вида
-// Данные для review/payment по id поезда и коду класса
+// trainId — из URL (строка) или bookingDraft (число); нет поезда или класса — undefined
 export function findTrainAndTravelClass(
   trains: Train[],
   trainId: number | string | undefined,

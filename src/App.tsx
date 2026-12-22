@@ -1,6 +1,3 @@
-/**
- * Корневой каркас приложения: Header, маршруты, Footer на внутренних страницах.
- */
 import './App.css'
 import s from './App.module.css'
 import { useLayoutEffect } from 'react'
